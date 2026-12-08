@@ -1,0 +1,3636 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="neon_noir">
+  <title>仙草消費人格測驗 × 消費探索宇宙｜黑丸嫩仙草 & 滿上仙草</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Sora:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Neon Noir Base + User Cyber Pop Palette */
+      --background: #0f172a;
+      --background-deep: #090e1c;
+      --surface-container-low: #131c33;
+      --surface-container: #17213d;
+      --surface-container-high: #1f2b4d;
+      --surface-glass: rgba(23, 33, 61, 0.72);
+      --surface-glass-strong: rgba(15, 23, 42, 0.88);
+
+      /* Text */
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #a8b3cf;
+      --on-surface-muted: #7c8aa6;
+
+      /* Lines */
+      --outline: #475569;
+      --outline-variant: rgba(148, 163, 184, 0.18);
+
+      /* Cyber Pop Brand Accents */
+      --purple: #7c3aed;
+      --blue: #2563eb;
+      --cyan: #22d3ee;
+      --pink: #f472b6;
+      --lime: #a3e635;
+
+      /* Semantic Style Tokens */
+      --primary: #f472b6;
+      --on-primary: #1a0614;
+      --primary-container: rgba(124, 58, 237, 0.25);
+      --on-primary-container: #f5e8ff;
+      --secondary: #22d3ee;
+      --tertiary: #a3e635;
+      --accent-blue: #2563eb;
+      --accent-purple: #7c3aed;
+      --positive: #a3e635;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --on-error: #2b0606;
+      --focus: #22d3ee;
+
+      /* Data Series */
+      --data-1: #f472b6;
+      --data-2: #22d3ee;
+      --data-3: #a3e635;
+      --data-4: #7c3aed;
+      --data-context: #64748b;
+
+      /* Typography */
+      --font-headline: 'Noto Sans TC', 'Sora', sans-serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Space Mono', 'Noto Sans TC', monospace;
+
+      --display-size: clamp(1.85rem, 1.35rem + 2.1vw, 3.1rem);
+      --headline-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* Radii & Spacing */
+      --rounded: 0.5rem;
+      --rounded-lg: 1rem;
+      --rounded-xl: 1.35rem;
+      --rounded-full: 9999px;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Effects */
+      --glow-purple: 0 0 24px color-mix(in srgb, var(--purple) 38%, transparent);
+      --glow-cyan: 0 0 20px color-mix(in srgb, var(--cyan) 34%, transparent);
+      --glow-pink: 0 0 20px color-mix(in srgb, var(--pink) 36%, transparent);
+      --glow-lime: 0 0 18px color-mix(in srgb, var(--lime) 32%, transparent);
+      --glow-text: 0 0 10px color-mix(in srgb, currentColor 55%, transparent);
+      --glass-border: 1px solid color-mix(in srgb, var(--cyan) 22%, transparent);
+      --glass-border-pink: 1px solid color-mix(in srgb, var(--pink) 32%, transparent);
+      --glass-blur: blur(16px);
+      --scanlines: repeating-linear-gradient(
+        to bottom,
+        transparent 0 3px,
+        rgba(241, 245, 249, 0.025) 3px 4px
+      );
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Ambient Cyber Pop Background */
+    .cyber-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--purple) 24%, transparent), transparent 42%),
+        radial-gradient(circle at 85% 22%, color-mix(in srgb, var(--blue) 22%, transparent), transparent 44%),
+        radial-gradient(circle at 75% 82%, color-mix(in srgb, var(--cyan) 14%, transparent), transparent 42%),
+        var(--scanlines);
+    }
+
+    .cyber-grid-floor {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 58, 237, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+    }
+
+    /* Focus Rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+    }
+
+    /* Top Bar (static header per layout guideline) */
+    header.top-nav {
+      position: static !important;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--glass-border);
+      border-radius: var(--rounded-xl);
+      box-shadow: var(--glow-purple);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--purple) 45%, var(--surface-container)), color-mix(in srgb, var(--blue) 45%, var(--surface-container)));
+      border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .xp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--lime) 40%, transparent);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--lime);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      color: var(--on-surface);
+      border-color: color-mix(in srgb, var(--cyan) 45%, transparent);
+      box-shadow: var(--glow-purple);
+    }
+    .btn-primary:hover:not(:disabled) {
+      border-color: var(--cyan);
+      box-shadow: var(--glow-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--pink) 86%, var(--purple)), var(--purple));
+      color: var(--on-primary);
+      border-color: color-mix(in srgb, var(--pink) 65%, transparent);
+      box-shadow: var(--glow-pink);
+    }
+    .btn-pink:hover:not(:disabled) {
+      box-shadow: 0 0 26px color-mix(in srgb, var(--pink) 60%, transparent);
+      transform: translateY(-1px);
+    }
+
+    .btn-cyan {
+      background: var(--surface-container-high);
+      color: var(--cyan);
+      border-color: color-mix(in srgb, var(--cyan) 45%, transparent);
+    }
+    .btn-cyan:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--cyan) 14%, var(--surface-container-high));
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      border-color: color-mix(in srgb, var(--purple) 55%, transparent);
+      background: var(--surface-container-high);
+    }
+
+    .btn-lime {
+      background: color-mix(in srgb, var(--lime) 16%, var(--surface-container));
+      color: var(--lime);
+      border-color: color-mix(in srgb, var(--lime) 48%, transparent);
+    }
+    .btn-lime:hover:not(:disabled) {
+      box-shadow: var(--glow-lime);
+      background: color-mix(in srgb, var(--lime) 24%, var(--surface-container));
+    }
+
+    .btn-tab.is-active {
+      background: color-mix(in srgb, var(--cyan) 16%, var(--surface-container-high));
+      color: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    /* Mode Views */
+    .mode-view {
+      display: none;
+    }
+    .mode-view.is-active {
+      display: block;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Bento Card */
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--glass-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      min-width: 0;
+    }
+    .glass-card.is-pink {
+      border: var(--glass-border-pink);
+    }
+
+    /* ==================== HOME / HERO BENTO ==================== */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--pink) 18%, transparent), transparent 45%),
+        radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--blue) 22%, transparent), transparent 50%),
+        var(--surface-glass);
+    }
+
+    .hero-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--cyan) 35%, transparent);
+      color: var(--cyan);
+    }
+
+    .status-chip.is-lime {
+      border-color: color-mix(in srgb, var(--lime) 40%, transparent);
+      color: var(--lime);
+    }
+
+    .status-chip.is-pink {
+      border-color: color-mix(in srgb, var(--pink) 42%, transparent);
+      color: var(--pink);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .hero-title-accent {
+      color: var(--cyan);
+      text-shadow: var(--glow-text);
+    }
+
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+      max-width: 54ch;
+    }
+
+    .opener-ticker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--pink);
+      border-radius: var(--rounded);
+    }
+
+    .opener-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .hero-cta-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .cta-card-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 6px;
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      border: 1px solid color-mix(in srgb, var(--pink) 45%, transparent);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--purple) 26%, var(--surface-container)), color-mix(in srgb, var(--pink) 16%, var(--surface-container-low)));
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      min-height: 44px;
+    }
+    .cta-card-btn.is-map {
+      border-color: color-mix(in srgb, var(--cyan) 45%, transparent);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--blue) 26%, var(--surface-container)), color-mix(in srgb, var(--cyan) 14%, var(--surface-container-low)));
+    }
+    .cta-card-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glow-pink);
+    }
+    .cta-card-btn.is-map:hover {
+      box-shadow: var(--glow-cyan);
+    }
+
+    .cta-label {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .cta-desc {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Parallax Visual Stage */
+    .hero-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .parallax-stage {
+      position: relative;
+      min-height: 280px;
+      border-radius: var(--rounded-lg);
+      background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--purple) 28%, var(--surface-container-low)), var(--background-deep));
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .parallax-layer {
+      transition: transform var(--dur-micro) var(--ease-out);
+      will-change: transform;
+    }
+
+    .guide-avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      z-index: 2;
+      text-align: center;
+    }
+
+    .guide-bubble {
+      background: var(--surface-glass-strong);
+      border: 1px solid color-mix(in srgb, var(--cyan) 40%, transparent);
+      border-radius: var(--rounded-lg);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--cyan);
+      max-width: 260px;
+    }
+
+    .floating-product-chip {
+      position: absolute;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--rounded);
+      background: var(--surface-glass-strong);
+      border: 1px solid color-mix(in srgb, var(--pink) 40%, transparent);
+      font-size: 0.8rem;
+      box-shadow: var(--glow-purple);
+      z-index: 3;
+      max-width: 170px;
+    }
+    .floating-product-chip.fp-top-left { top: 14px; left: 14px; border-color: color-mix(in srgb, var(--lime) 45%, transparent); }
+    .floating-product-chip.fp-top-right { top: 18px; right: 14px; border-color: color-mix(in srgb, var(--cyan) 45%, transparent); }
+    .floating-product-chip.fp-bottom-left { bottom: 14px; left: 16px; border-color: color-mix(in srgb, var(--pink) 45%, transparent); }
+    .floating-product-chip.fp-bottom-right { bottom: 14px; right: 16px; border-color: color-mix(in srgb, var(--purple) 55%, transparent); }
+
+    .fp-brand {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--cyan);
+    }
+    .fp-name {
+      display: block;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .fp-price {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--lime);
+    }
+
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mini-stat {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .mini-stat-val {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .mini-stat-lbl {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Home Lower Bento */
+    .home-lower-bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .bento-heading {
+      margin: 0 0 var(--space-sm);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .achieve-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded-full);
+      font-size: 0.78rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-muted);
+    }
+    .achieve-badge.is-unlocked {
+      border-color: color-mix(in srgb, var(--lime) 55%, transparent);
+      color: var(--lime);
+      background: color-mix(in srgb, var(--lime) 12%, var(--surface-container-low));
+    }
+
+    /* ==================== QUIZ INTERFACE ==================== */
+    .quiz-shell {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .quiz-progress-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple), var(--pink), var(--cyan));
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .question-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .question-hint {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      font-size: 0.94rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .options-grid.is-two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .option-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      text-align: left;
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      min-height: 44px;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .option-card:hover {
+      border-color: color-mix(in srgb, var(--cyan) 55%, transparent);
+      background: var(--surface-container-high);
+      transform: translateY(-2px);
+    }
+    .option-card.is-selected {
+      border-color: var(--pink);
+      background: color-mix(in srgb, var(--purple) 26%, var(--surface-container-high));
+      box-shadow: var(--glow-pink);
+    }
+
+    .option-emoji {
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+    .option-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+    }
+    .option-sub {
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Slider Question */
+    .slider-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .slider-input {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+      height: 32px;
+    }
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .slider-readout {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: 1px solid color-mix(in srgb, var(--cyan) 35%, transparent);
+    }
+
+    /* Budget Allocator Question */
+    .alloc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .alloc-item {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .alloc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-xs);
+      font-weight: 700;
+    }
+    .alloc-val {
+      font-family: var(--font-label);
+      color: var(--lime);
+    }
+
+    .quiz-feedback-bar {
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: color-mix(in srgb, var(--cyan) 10%, var(--surface-container-low));
+      border: 1px solid color-mix(in srgb, var(--cyan) 32%, transparent);
+      color: var(--cyan);
+      font-size: 0.92rem;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Analysis Overlay Card */
+    .analysis-stage {
+      text-align: center;
+      padding: var(--space-2xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .orb-spinner {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--rounded-full);
+      border: 3px solid color-mix(in srgb, var(--cyan) 22%, transparent);
+      border-top-color: var(--cyan);
+      border-right-color: var(--pink);
+      animation: spinSlow 1.1s linear infinite;
+      display: grid;
+      place-items: center;
+    }
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+    .analysis-step-text {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--cyan);
+      text-shadow: var(--glow-text);
+      margin: 0;
+    }
+
+    /* ==================== RESULT PAGE ==================== */
+    .result-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .persona-hero-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .persona-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .persona-totem-box {
+      width: 112px;
+      height: 112px;
+      border-radius: var(--rounded-lg);
+      display: grid;
+      place-items: center;
+      background: var(--surface-container-low);
+      border: 2px solid var(--pink);
+      box-shadow: var(--glow-pink);
+      flex-shrink: 0;
+    }
+
+    .persona-name {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .trait-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .trait-tag {
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--purple) 26%, var(--surface-container-low));
+      border: 1px solid color-mix(in srgb, var(--pink) 45%, transparent);
+      color: var(--on-surface);
+    }
+
+    .quote-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--lime);
+      font-style: italic;
+      color: var(--lime);
+    }
+
+    .radar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 300px;
+    }
+
+    .radar-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+    }
+
+    .rec-products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--lime) 18%, var(--surface-container-low));
+      color: var(--lime);
+      border: 1px solid color-mix(in srgb, var(--lime) 45%, transparent);
+    }
+
+    .price-tag {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .demo-disclosure {
+      font-size: 0.78rem;
+      color: var(--warning);
+      background: color-mix(in srgb, var(--warning) 10%, var(--surface-container-low));
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: 0.35rem 0.6rem;
+    }
+
+    .persona-atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .persona-mini-btn {
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      min-height: 44px;
+      transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .persona-mini-btn:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+    .persona-mini-btn.is-current {
+      border-color: var(--pink);
+      box-shadow: var(--glow-pink);
+    }
+
+    /* ==================== MAP UNIVERSE (EXPLORE) ==================== */
+    .universe-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .universe-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .universe-map-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .map-frame-card {
+      padding: var(--space-md);
+      border-radius: var(--rounded-xl);
+      background: var(--surface-glass);
+      border: 1px solid color-mix(in srgb, var(--cyan) 42%, transparent);
+      box-shadow: var(--glow-cyan), var(--glow-purple);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .map-frame-card.is-expanded {
+      position: fixed;
+      inset: var(--space-md);
+      z-index: 60;
+      background: var(--surface-glass-strong);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .map-iframe-wrap {
+      position: relative;
+      width: 100%;
+      height: 580px;
+      min-height: 550px;
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+      background: var(--background-deep);
+    }
+
+    .map-frame-card.is-expanded .map-iframe-wrap {
+      flex: 1;
+      height: auto;
+      min-height: 460px;
+    }
+
+    .map-iframe-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .map-load-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    .filter-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+    }
+
+    .field-control {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+    }
+
+    select.field-control {
+      padding-right: 2rem;
+    }
+
+    .store-list-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .store-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .store-card.is-match {
+      border-color: color-mix(in srgb, var(--pink) 50%, transparent);
+    }
+    .store-card.is-visited {
+      border-color: color-mix(in srgb, var(--lime) 55%, transparent);
+    }
+
+    .store-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .mini-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+    }
+    .mini-tag.is-blackball { color: var(--cyan); border-color: color-mix(in srgb, var(--cyan) 45%, transparent); }
+    .mini-tag.is-fullup { color: var(--pink); border-color: color-mix(in srgb, var(--pink) 45%, transparent); }
+    .mini-tag.is-coord { color: var(--lime); border-color: color-mix(in srgb, var(--lime) 45%, transparent); }
+
+    .store-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    /* Knowledge & Comparison Bento */
+    .universe-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.compare-table th, table.compare-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.compare-table th {
+      font-family: var(--font-label);
+      color: var(--cyan);
+      background: var(--surface-container-low);
+    }
+
+    /* Inline Toast / Drawer Panel */
+    .inline-notice {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: color-mix(in srgb, var(--lime) 14%, var(--surface-container-high));
+      border: 1px solid color-mix(in srgb, var(--lime) 45%, transparent);
+      color: var(--lime);
+      font-size: 0.88rem;
+      margin-top: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    .disclaimer-bar {
+      margin-top: var(--space-2xl);
+      padding: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .hero-bento,
+      .result-grid,
+      .rec-products-grid,
+      .universe-layout {
+        grid-template-columns: 1fr;
+      }
+
+      /* Mobile rule: map on top, scrollable cards below */
+      .universe-map-col { order: -1; }
+
+      .store-list-scroll {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-height: none;
+        scroll-snap-type: x mandatory;
+        padding-bottom: var(--space-sm);
+      }
+
+      .store-card {
+        min-width: 280px;
+        max-width: 310px;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .options-grid.is-two-col,
+      .alloc-grid,
+      .filter-form-grid,
+      .hero-stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .map-iframe-wrap {
+        height: 420px;
+        min-height: 400px;
+      }
+      .floating-product-chip {
+        position: static;
+        max-width: none;
+      }
+      .parallax-stage {
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cyber-backdrop" aria-hidden="true"></div>
+  <div class="cyber-grid-floor" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-nav">
+      <div class="brand-cluster">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7l9 5 9-5-9-5z"></path>
+            <path d="M3 12l9 5 9-5"></path>
+            <path d="M3 17l9 5 9-5"></path>
+          </svg>
+        </div>
+        <div class="brand-title-group">
+          <span class="brand-kicker">GRASS JELLY UNIVERSE // 2026.12</span>
+          <span class="brand-name">仙草消費人格 × 消費探索宇宙</span>
+        </div>
+      </div>
+
+      <nav class="nav-actions" aria-label="主要功能切換">
+        <span class="xp-pill" id="header-xp-pill">XP 0｜徽章 0/5</span>
+        <button type="button" class="btn btn-ghost btn-tab is-active" id="nav-btn-home" onclick="switchMode('home')">探索首頁</button>
+        <button type="button" class="btn btn-ghost btn-tab" id="nav-btn-quiz" onclick="switchMode('quiz')">人格測驗</button>
+        <button type="button" class="btn btn-ghost btn-tab" id="nav-btn-result" onclick="switchMode('result')">人格報告</button>
+        <button type="button" class="btn btn-ghost btn-tab" id="nav-btn-universe" onclick="switchMode('universe')">消費探索宇宙</button>
+      </nav>
+    </header>
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <main id="view-home" class="mode-view is-active">
+      <section class="hero-bento">
+        <div class="glass-card hero-main">
+          <div>
+            <div class="hero-status-row">
+              <span class="status-chip">⏱ 約 60 秒｜9 道情境互動</span>
+              <span class="status-chip is-lime">🔓 無須登入・不蒐集個人隱私</span>
+              <span class="status-chip is-pink">📍 收錄 44 筆雙品牌真實據點</span>
+            </div>
+
+            <h1 class="hero-title" style="margin-top: var(--space-md);">
+              你的<span class="hero-title-accent">消費人格</span>是哪一型？
+            </h1>
+            <p class="hero-subtitle">只需 60 秒，解鎖你的專屬商品推薦！</p>
+
+            <div class="opener-ticker" style="margin-top: var(--space-lg);">
+              <p class="opener-text" id="hero-opener-text">載入今日仙草消費宇宙開場白…</p>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="cycleOpener()">換一句</button>
+            </div>
+          </div>
+
+          <div class="hero-cta-pair">
+            <button type="button" class="cta-card-btn" onclick="startOrResumeQuiz()">
+              <span class="cta-label">⚡ 測測我的消費人格</span>
+              <span class="cta-desc" id="home-quiz-cta-desc">從動機、生活節奏到模擬點單，配對黑丸與滿上專屬推薦。</span>
+            </button>
+
+            <button type="button" class="cta-card-btn is-map" onclick="switchMode('universe')">
+              <span class="cta-label">🗺️ 開啟消費探索地圖</span>
+              <span class="cta-desc">不需完成測驗，直接進入 Google 我的地圖與 44 筆門市／攤車宇宙。</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card is-pink hero-stage" id="parallax-container">
+          <div class="parallax-stage" id="parallax-stage">
+            <div class="floating-product-chip fp-top-left parallax-layer" data-depth="14">
+              <span class="fp-brand">滿上仙草・原茶</span>
+              <span class="fp-name">初芽綠茶 / 蜜香紅茶</span>
+              <span class="fp-price">M $25 / L $30</span>
+            </div>
+
+            <div class="floating-product-chip fp-top-right parallax-layer" data-depth="18">
+              <span class="fp-brand">滿上仙草・TOP1</span>
+              <span class="fp-name">百年仙草凍飲</span>
+              <span class="fp-price">主打推薦（未列售價）</span>
+            </div>
+
+            <div class="guide-avatar-wrap parallax-layer" data-depth="8">
+              <svg width="96" height="96" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="60" cy="60" r="54" fill="rgba(124,58,237,0.22)" stroke="#22D3EE" stroke-width="2"></circle>
+                <rect x="34" y="32" width="52" height="44" rx="14" fill="#131c33" stroke="#F472B6" stroke-width="2.5"></rect>
+                <circle cx="48" cy="52" r="5" fill="#22D3EE"></circle>
+                <circle cx="72" cy="52" r="5" fill="#22D3EE"></circle>
+                <path d="M48 65 Q60 72 72 65" stroke="#A3E635" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M60 18 L60 32" stroke="#22D3EE" stroke-width="2.5"></path>
+                <circle cx="60" cy="15" r="5" fill="#A3E635"></circle>
+                <path d="M40 86 L80 86 L74 104 L46 104 Z" fill="#1f2b4d" stroke="#7C3AED" stroke-width="2"></path>
+              </svg>
+              <div class="guide-bubble" id="guide-bubble-msg">嗨！我是虛擬導購員「仙草領航員 X-99」，準備好探索一碗嫩仙草與一杯茶飲的空間差異了嗎？</div>
+            </div>
+
+            <div class="floating-product-chip fp-bottom-left parallax-layer" data-depth="12">
+              <span class="fp-brand">黑丸嫩仙草・電商</span>
+              <span class="fp-name">養生黑糖磚 / 四合一</span>
+              <span class="fp-price">官網標價 USD $7.61</span>
+            </div>
+
+            <div class="floating-product-chip fp-bottom-right parallax-layer" data-depth="16">
+              <span class="fp-brand">黑丸嫩仙草・經典</span>
+              <span class="fp-name">關西風味嫩仙草碗</span>
+              <span class="fp-price">品牌核心甜品（未列價）</span>
+            </div>
+          </div>
+
+          <div class="hero-stats-grid">
+            <div class="mini-stat">
+              <div class="mini-stat-val">35 筆</div>
+              <div class="mini-stat-lbl">黑丸（13 縣市｜攤車 54.3%）</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-val">9 筆</div>
+              <div class="mini-stat-lbl">滿上（北4縣市｜100%門市）</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-val">4 區</div>
+              <div class="mini-stat-lbl">共同行政區（5 組配對）</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-lower-bento">
+        <article class="glass-card">
+          <h2 class="bento-heading">🏆 你的探索徽章與紀錄</h2>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">透過完成測驗、收藏商品、比對品牌與主動打卡到訪解鎖成就，進度自動暫存於本次工作階段。</p>
+          <div class="badge-shelf" id="home-badge-shelf"></div>
+          <div style="margin-top: var(--space-md); display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" id="home-saved-result-btn" onclick="switchMode('result')">查看最近人格報告</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-all-btn" onclick="handleResetAll(this)">重設探索紀錄</button>
+          </div>
+          <div id="home-reset-msg" class="inline-notice hidden"></div>
+        </article>
+
+        <article class="glass-card">
+          <h2 class="bento-heading">⚖️ 品牌定位對照搶先看</h2>
+          <p style="margin: 0 0 var(--space-sm); color: var(--on-surface-variant); font-size: 0.9rem;">
+            <strong>黑丸嫩仙草</strong>源自新竹關西，以「碗裝嫩仙草甜品」及門市／攤車／攤點多型態滲透全臺 13 縣市（含離島金門、馬祖與嘉義高鐵）。
+          </p>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+            <strong>滿上仙草</strong>主打「懷舊・文青・記憶」，採用苗栗銅鑼有機仙草與手洗愛玉，全為杯裝茶飲專賣門市，100% 集中於北北桃宜。
+          </p>
+        </article>
+
+        <article class="glass-card">
+          <h2 class="bento-heading">🔍 研究方法與誠實揭露</h2>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+            所有據點依據 2026-12-01 CSV 公開資料建置；商品價格僅採用官網與 SipSpot 實載數字。未載明單杯或單碗售價者將明確標示「未列售價／主打品項」，絕不虛構優惠或評價。
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 2: QUIZ ==================== -->
+    <main id="view-quiz" class="mode-view">
+      <div class="quiz-shell">
+        <div class="glass-card" id="quiz-active-panel">
+          <div class="quiz-progress-wrap">
+            <span class="status-chip" id="quiz-step-counter">第 1 題 / 共 9 題</span>
+            <span class="status-chip is-pink" id="quiz-type-badge">互動題型</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="11" id="quiz-progress-bar">
+            <div class="progress-fill" id="quiz-progress-fill" style="width: 11%;"></div>
+          </div>
+
+          <div id="quiz-question-mount"></div>
+
+          <div class="quiz-feedback-bar" id="quiz-feedback-bar">
+            <span>💬 選擇你的直覺偏好，將即時記錄至多維度矩陣。</span>
+          </div>
+
+          <div class="quiz-nav-row">
+            <button type="button" class="btn btn-ghost" id="quiz-prev-btn" onclick="prevQuestion()">← 上一題</button>
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-ghost" onclick="switchMode('universe')">略過測驗，先看地圖</button>
+              <button type="button" class="btn btn-pink" id="quiz-next-btn" onclick="nextQuestion()">下一題 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card analysis-stage hidden" id="quiz-analysis-panel">
+          <div class="orb-spinner" aria-hidden="true">
+            <span style="font-family: var(--font-label); color: var(--lime); font-weight: 700;">CALC</span>
+          </div>
+          <p class="analysis-step-text" id="analysis-status-text">正在探索你的消費偏好……</p>
+          <p style="margin: 0; color: var(--on-surface-variant); max-width: 48ch; font-size: 0.9rem;">
+            系統正依你在 9 道題目中的價格、功能、風格、原料與使用情境偏好，套用多維度加權評分矩陣進行配對（固定規則運算，非外部生成式 AI 即時推論）。
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 3: RESULT ==================== -->
+    <main id="view-result" class="mode-view">
+      <div id="result-empty-notice" class="glass-card hidden" style="text-align: center; padding: var(--space-2xl);">
+        <h2 style="margin-top: 0;">尚未解鎖專屬消費人格</h2>
+        <p style="color: var(--on-surface-variant); max-width: 50ch; margin: 0 auto var(--space-lg);">
+          完成 9 道情境互動測驗後，這裡會生成你的專屬消費人格報告、雷達圖與前三項個人化商品推薦。你也可以先自由瀏覽六大人格圖鑑。
+        </p>
+        <div style="display: flex; justify-content: center; gap: var(--space-md); flex-wrap: wrap;">
+          <button type="button" class="btn btn-pink" onclick="startOrResumeQuiz()">⚡ 立即開始 60 秒測驗</button>
+          <button type="button" class="btn btn-cyan" onclick="previewPersonaById('quality_connoisseur')">👀 先預覽示範人格（質感生活家）</button>
+        </div>
+      </div>
+
+      <div id="result-populated-panel">
+        <section class="result-grid">
+          <div class="glass-card is-pink persona-hero-card">
+            <div class="hero-status-row">
+              <span class="status-chip is-pink" id="result-status-badge">已解鎖專屬消費人格</span>
+              <span class="status-chip is-lime" id="result-match-score">契合度矩陣完成</span>
+            </div>
+
+            <div class="persona-header">
+              <div class="persona-totem-box" id="result-totem-box" aria-hidden="true"></div>
+              <div>
+                <h2 class="persona-name" id="result-persona-name">質感生活家</h2>
+                <p style="margin: 4px 0 0; color: var(--cyan); font-family: var(--font-label); font-size: 0.85rem;" id="result-persona-en">AESTHETIC CURATOR</p>
+              </div>
+            </div>
+
+            <div class="trait-tags" id="result-trait-tags"></div>
+
+            <p id="result-persona-desc" style="margin: 0;"></p>
+
+            <div class="quote-box" id="result-persona-quote"></div>
+
+            <div style="background: var(--surface-container-low); padding: var(--space-md); border-radius: var(--rounded); border: 1px solid var(--outline-variant);">
+              <strong style="color: var(--cyan);">適合商品類型與選擇建議：</strong>
+              <p id="result-advice-text" style="margin: 6px 0 0; font-size: 0.92rem; color: var(--on-surface-variant);"></p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-pink" onclick="downloadPersonaCardPng()">📥 下載人格卡圖片 (PNG)</button>
+              <button type="button" class="btn btn-cyan" onclick="shareResultSummary()">🔗 複製結果分享文字</button>
+              <button type="button" class="btn btn-ghost" onclick="retakeQuiz()">🔄 重新測驗</button>
+            </div>
+            <div id="result-action-msg" class="inline-notice hidden"></div>
+          </div>
+
+          <div class="glass-card">
+            <h3 class="bento-heading">📡 六維度消費偏好雷達圖</h3>
+            <p style="margin: 0 0 var(--space-sm); font-size: 0.85rem; color: var(--on-surface-variant);">
+              依據作答拆解：價格敏感、機能效率、視覺風格、使用情境彈性、原料品質與嘗新意願。
+            </p>
+            <div class="radar-wrap" id="result-radar-mount"></div>
+            <p style="margin: var(--space-sm) 0 0; font-size: 0.78rem; color: var(--on-surface-muted);">
+              ※ 備註：本結果由多維度加權規則演算產生，僅供探索娛樂參考，無任何心理診斷效力。
+            </p>
+          </div>
+        </section>
+
+        <!-- Map Linkage Strip -->
+        <section class="glass-card" style="margin-top: var(--space-lg);">
+          <h3 class="bento-heading">🗺️ 測驗結果 × 消費探索宇宙連動</h3>
+          <p style="margin: 0 0 var(--space-md); font-size: 0.92rem; color: var(--on-surface-variant);" id="result-linkage-rationale">
+            根據你的人格特質與雙品牌空間資料，一鍵跳轉至對應的品牌據點與區位比較。
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-pink" onclick="linkToDestinyStores()">✨ 尋找我的命定門市</button>
+            <button type="button" class="btn btn-cyan" onclick="linkToBrandStores()">🏷️ 探索推薦品牌據點</button>
+            <button type="button" class="btn btn-lime" onclick="linkToNearbySearch()">📍 查看附近門市（定位試算）</button>
+            <button type="button" class="btn btn-ghost" onclick="linkToGoogleMapsGuide()">🧭 開啟 Google Maps 導航說明</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleBrandComparison()">⚖️ 比較不同品牌</button>
+          </div>
+          <div id="result-brand-compare-drawer" class="hidden" style="margin-top: var(--space-md);"></div>
+        </section>
+
+        <!-- Top 3 Product Recommendations -->
+        <section style="margin-top: var(--space-lg);">
+          <h3 class="bento-heading" style="font-size: 1.3rem;">🎯 個人化推薦前三項商品</h3>
+          <div class="rec-products-grid" id="result-top3-products"></div>
+        </section>
+
+        <!-- Product Comparison & Favorites -->
+        <section class="glass-card" style="margin-top: var(--space-lg);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <h3 class="bento-heading" style="margin: 0;">🆚 商品橫向比較與我的收藏</h3>
+            <span class="status-chip" id="fav-product-count-chip">已收藏 0 項商品</span>
+          </div>
+          <div class="data-table-wrap" id="product-compare-mount"></div>
+        </section>
+
+        <!-- All 6 Personas Explorer -->
+        <section class="glass-card" style="margin-top: var(--space-lg);">
+          <h3 class="bento-heading">🧬 探索其他消費人格圖鑑（6 大原型）</h3>
+          <div class="persona-atlas-grid" id="all-personas-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 4: UNIVERSE (MAP + STORES) ==================== -->
+    <main id="view-universe" class="mode-view">
+      <section class="universe-layout">
+        <!-- Left Sidebar: Controls, Matching, Stores -->
+        <aside class="universe-sidebar">
+          <div class="glass-card is-pink">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <h2 class="bento-heading" style="margin: 0;">🛸 消費探索宇宙控制台</h2>
+              <button type="button" class="btn btn-lime btn-sm" onclick="pickRandomStore()">🎲 隨機推薦</button>
+            </div>
+            <p style="margin: var(--space-xs) 0 var(--space-md); font-size: 0.85rem; color: var(--on-surface-variant);" id="universe-persona-banner">
+              依據黑丸（35筆）與滿上（9筆）公開據點建置，可依品牌、型態、縣市篩選或授權定位計算最近滿上門市。
+            </p>
+
+            <div class="filter-form-grid">
+              <div class="field-group">
+                <label class="field-label" for="filter-brand">品牌篩選</label>
+                <select class="field-control" id="filter-brand" onchange="applyStoreFilters()">
+                  <option value="all">全部品牌（44筆）</option>
+                  <option value="黑丸嫩仙草">黑丸嫩仙草（35筆）</option>
+                  <option value="滿上仙草">滿上仙草（9筆）</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="filter-type">據點型態</label>
+                <select class="field-control" id="filter-type" onchange="applyStoreFilters()">
+                  <option value="all">全部型態</option>
+                  <option value="門市">門市（21筆）</option>
+                  <option value="攤車">攤車（19筆）</option>
+                  <option value="攤點">攤點（4筆）</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="filter-city">縣市篩選</label>
+                <select class="field-control" id="filter-city" onchange="applyStoreFilters()">
+                  <option value="all">全臺縣市</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="filter-mode">探索篩選</label>
+                <select class="field-control" id="filter-mode" onchange="applyStoreFilters()">
+                  <option value="all">全部據點</option>
+                  <option value="shared">共同行政區配對</option>
+                  <option value="favorites">僅看已收藏門市</option>
+                  <option value="visited">僅看已打卡造訪</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-top: var(--space-sm);">
+              <label class="field-label" for="filter-search">關鍵字搜尋（店名／行政區／路名）</label>
+              <input type="text" class="field-control" id="filter-search" placeholder="例如：中山、中壢、松江、高鐵…" oninput="applyStoreFilters()">
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+              <button type="button" class="btn btn-cyan btn-sm" id="geo-locate-btn" onclick="requestUserGeolocation()">📍 授權定位計算最近滿上門市</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="clearStoreFilters()">重設條件</button>
+            </div>
+            <div id="geo-status-box" class="inline-notice hidden"></div>
+          </div>
+
+          <!-- Daily Inspiration & Random Highlight -->
+          <div class="glass-card" id="random-inspiration-card">
+            <h3 class="bento-heading">💡 今日消費靈感 × 推薦據點</h3>
+            <p id="daily-inspiration-text" style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);"></p>
+          </div>
+
+          <!-- Filtered Store Cards List -->
+          <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <h3 class="bento-heading" style="margin: 0;">📍 門市／攤車資料庫</h3>
+              <span class="status-chip" id="store-result-count">顯示 44 筆</span>
+            </div>
+            <p style="margin: 0 0 var(--space-sm); font-size: 0.78rem; color: var(--on-surface-muted);">
+              ※ 瀏覽或收藏不會自動算作到訪；實際造訪後請手動點擊「我已造訪打卡」。
+            </p>
+            <div class="store-list-scroll" id="store-cards-container"></div>
+          </div>
+        </aside>
+
+        <!-- Right Column: Google My Maps Embed -->
+        <div class="universe-map-col">
+          <div class="map-frame-card" id="map-frame-card">
+            <div class="map-toolbar">
+              <div>
+                <span class="brand-kicker">GOOGLE MY MAPS // LIVE EMBED</span>
+                <h2 style="margin: 2px 0 0; font-size: 1.12rem; font-weight: 800;">全台仙草品牌商業區位互動地圖</h2>
+              </div>
+              <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                <button type="button" class="btn btn-cyan btn-sm" id="fullscreen-toggle-btn" onclick="toggleMapFullscreen()">⛶ 放大全螢幕瀏覽</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="copyMyMapsUrl()">📋 複製地圖連結</button>
+              </div>
+            </div>
+
+            <div class="map-iframe-wrap">
+              <iframe
+                id="google-mymaps-iframe"
+                src="https://www.google.com/maps/d/embed?mid=1t5it-OCwyYsKoYM3Xxjsmc_DQwAYso4&ehbc=2E312F"
+                width="640"
+                height="480"
+                title="黑丸嫩仙草與滿上仙草 Google 我的地圖"
+                loading="lazy"
+                onload="handleMapIframeLoaded()">
+              </iframe>
+            </div>
+
+            <div class="map-load-status">
+              <span id="map-load-indicator">⏳ 正在載入 Google 我的地圖圖層與地標…</span>
+              <span>若無法嵌入顯示，可點擊右上方「複製地圖連結」於瀏覽器開啟：google.com/maps/d/viewer?mid=1t5it-OCwyYsKoYM3Xxjsmc_DQwAYso4</span>
+            </div>
+            <div id="map-copy-notice" class="inline-notice hidden"></div>
+          </div>
+
+          <!-- Missions & Knowledge Cards -->
+          <div class="universe-bottom-grid">
+            <article class="glass-card">
+              <h3 class="bento-heading">🎯 品牌探索任務與進度</h3>
+              <p style="margin: 0 0 var(--space-sm); font-size: 0.85rem; color: var(--on-surface-variant);">
+                完成任務累積 XP（點選打卡或完成比對即可紀錄）：
+              </p>
+              <div id="missions-list-mount" style="display: flex; flex-direction: column; gap: 8px;"></div>
+            </article>
+
+            <article class="glass-card">
+              <h3 class="bento-heading">📚 品牌特色與區位知識卡</h3>
+              <div id="knowledge-cards-mount" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            </article>
+          </div>
+
+          <article class="glass-card">
+            <h3 class="bento-heading">📊 雙品牌空間分布、型態與加盟公開資料對照表</h3>
+            <div class="data-table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>比較維度</th>
+                    <th>黑丸嫩仙草（BlackBall）</th>
+                    <th>滿上仙草（FullUp）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>來源據點樣本數</strong></td>
+                    <td>35 筆（官網列載，2026-12-01）</td>
+                    <td>9 筆（第三方 SipSpot 與官網，2026-12-01）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>區域與縣市覆蓋</strong></td>
+                    <td>13 縣市、30 行政區｜北部 60% / 中部 22.86% / 南部 8.57% / 東部 2.86% / 離島 5.71%</td>
+                    <td>4 縣市、9 行政區｜100% 集中北部（桃園3、臺北2、新北2、宜蘭2）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>據點經營型態</strong></td>
+                    <td>門市 12（34.29%）、攤車 19（54.29%）、攤點 4（11.43%）</td>
+                    <td>門市 9（100%），未列載攤車或攤點</td>
+                  </tr>
+                  <tr>
+                    <td><strong>核心產品與原料</strong></td>
+                    <td>碗裝嫩仙草甜品、黑糖飲品磚；創始故事源自新竹關西</td>
+                    <td>杯裝仙草與愛玉茶飲；使用苗栗銅鑼有機仙草與門市手洗愛玉</td>
+                  </tr>
+                  <tr>
+                    <td><strong>公開加盟參考</strong></td>
+                    <td>街邊店合計 180 萬（加盟20+設備80+裝修70+招牌10）；25–35坪；毛利約60%；兩年約</td>
+                    <td>報導與官網提及謹慎開放有經驗業者加盟，來源未列公開金額明細</td>
+                  </tr>
+                  <tr>
+                    <td><strong>空間重疊指標</strong></td>
+                    <td colspan="2">共同縣市 4 個（Jaccard 30.77%）；共同行政區 4 個（中山、三重、林口、中壢，Jaccard 11.43%，共 5 組配對）。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer & Grounding Disclaimer -->
+    <footer class="disclaimer-bar">
+      <strong>資料來源與使用聲明：</strong>
+      本互動體驗據點與商品資料彙整自「全台仙草品牌_MyMaps.csv / 黑.csv / 滿.csv（基準日 2026-12-01）」、「黑丸嫩仙草官網與食安登錄平台」、「滿上仙草官網與 SipSpot 門市清單」及「從一碗仙草到一杯茶飲：商業區位分析報告書」。
+      其中僅 9 家滿上門市附有來源經緯度與營業時間；其餘 35 家黑丸據點無來源經緯度與營業時間，系統不捏造座標、距離或門市價格。消費人格演算採多維度規則權重矩陣，僅供探索與娛樂，無心理診斷效力。
+    </footer>
+  </div>
+
+  <!-- Required State Persistence Shim -->
+  <api-shim></api-shim>
+
+  <script>
+    /* ==================== 1. GROUNDED SOURCE DATA ==================== */
+    const OPENERS = [
+      `一碗關西傳統嫩仙草 vs 一杯銅鑼有機仙草茶飲——今天你的味蕾投票給哪邊？`,
+      `44 個真實據點正在台灣北中南與離島發光，先測人格，還是直接展開地圖探險？`,
+      `有人走進中山區巷弄找一碗甜品，有人在松江路手抓一杯仙草凍飲繼續趕路。`,
+      `不用登入、不問個資，60 秒算出你的仙草消費宇宙座標！`
+    ];
+
+    const PERSONAS = [
+      {
+        id: `cp_calculator`,
+        name: `CP 值精算師`,
+        en: `VALUE STRATEGIST`,
+        color: `#A3E635`,
+        traits: [`精準預算控`, `高頻日常飲`, `性價比優先`],
+        desc: `你對每一塊錢的回報率都瞭若指掌！面對飲料與甜品市場，你偏愛價格透明、品質穩定且可天天享用的選擇，不會盲目追逐高單價噱頭。`,
+        quote: `「25 元就能買到高山金萱，把預算留給真正有感的配料才是王道。」`,
+        advice: `優先推薦滿上 25–30 元原茶系列或高彈性雙人分享型態，也適合觀察黑丸親民街邊攤車據點。`,
+        preferredBrand: `both`,
+        preferredTypes: [`攤車`, `門市`],
+        weights: { price: 95, efficiency: 78, aesthetic: 45, occasion: 70, quality: 65, novelty: 40 },
+        radar: [95, 78, 45, 70, 65, 40]
+      },
+      {
+        id: `quality_connoisseur`,
+        name: `質感生活家`,
+        en: `AESTHETIC CURATOR`,
+        color: `#7C3AED`,
+        traits: [`產地原料控`, `文青空間感`, `慢活儀式感`],
+        desc: `你買的不只是一杯飲品或一碗甜品，更是一段有故事的日常停留。苗栗銅鑼有機仙草、手洗天然愛玉與懷舊吊扇空間，最能打中你的品味。`,
+        quote: `「真正的古早味不需要誇張裝飾，產地與手作本身就是最好的濾鏡。」`,
+        advice: `最適合走進滿上專賣門市體驗手洗愛玉與懷舊氛圍，或選購黑丸無添加堅持的天然黑糖系列。`,
+        preferredBrand: `滿上仙草`,
+        preferredTypes: [`門市`],
+        weights: { price: 45, efficiency: 52, aesthetic: 92, occasion: 78, quality: 96, novelty: 65 },
+        radar: [45, 52, 92, 78, 96, 65]
+      },
+      {
+        id: `trend_explorer`,
+        name: `潮流探索者`,
+        en: `TREND SEEKER`,
+        color: `#F472B6`,
+        traits: [`話題招牌控`, `視覺系口感`, `都會打卡派`],
+        desc: `看到 TOP1 必喝榜單或冰沙搭配 Q 彈凍飲的層次感就忍不住想嘗試！你重視飲品的記憶點、視覺層次與社群討論度，喜歡走在品味前沿。`,
+        quote: `「如果一杯仙草凍飲能把夏天火氣全消，為什麼不現在就來一杯？」`,
+        advice: `鎖定滿上「百年仙草凍飲」、「青檸愛玉小紫蘇」或季節限定創新系列，並優先探索北市中山／大同雙品牌交會圈。`,
+        preferredBrand: `滿上仙草`,
+        preferredTypes: [`門市`],
+        weights: { price: 50, efficiency: 64, aesthetic: 90, occasion: 82, quality: 72, novelty: 94 },
+        radar: [50, 64, 90, 82, 72, 94]
+      },
+      {
+        id: `efficiency_pragmatist`,
+        name: `效率實用派`,
+        en: `URBAN PRAGMATIST`,
+        color: `#22D3EE`,
+        traits: [`即買即走派`, `通勤順路控`, `時間管理師`],
+        desc: `在緊湊的工作與通勤節奏中，你希望在最短動線內拿到穩定又消暑的補給。街邊即停即買的攤車或幹道旁的杯裝外帶門市最對你的胃口。`,
+        quote: `「好喝不必繞遠路，剛好在回家轉角的攤車或捷運站旁最完美。」`,
+        advice: `推薦善用定點街邊攤車（黑丸 19 座攤車多分布於生活圈道路）或幹道型杯裝手搖（滿上松江店等），節省排隊與內用時間。`,
+        preferredBrand: `黑丸嫩仙草`,
+        preferredTypes: [`攤車`, `門市`],
+        weights: { price: 75, efficiency: 96, aesthetic: 48, occasion: 88, quality: 68, novelty: 45 },
+        radar: [75, 96, 48, 88, 68, 45]
+      },
+      {
+        id: `classic_guardian`,
+        name: `經典守護者`,
+        en: `HERITAGE KEEPER`,
+        color: `#2563EB`,
+        traits: [`懷舊碗裝魂`, `親友共享派`, `穩定信賴感`],
+        desc: `對你來說，仙草最動人的樣子就是那一碗真材實料、能和家人朋友一起分食的關西傳統嫩仙草，或是冬天捧在手心的經典溫熱甜湯。`,
+        quote: `「流行會一直換，但一碗熟悉的傳統嫩仙草永遠不會讓人失望。」`,
+        advice: `首選黑丸嫩仙草品牌核心甜品與經典黑糖系列，或選擇滿上復刻奶茶、仙草干茶感受懷舊古早韻味。`,
+        preferredBrand: `黑丸嫩仙草`,
+        preferredTypes: [`門市`, `攤點`],
+        weights: { price: 70, efficiency: 62, aesthetic: 60, occasion: 85, quality: 88, novelty: 38 },
+        radar: [70, 62, 60, 85, 88, 38]
+      },
+      {
+        id: `creative_adventurer`,
+        name: `創意冒險家`,
+        en: `FLAVOR VOYAGER`,
+        color: `#A855F7`,
+        traits: [`多層次混搭`, `跨區踩點王`, `無設限體驗`],
+        desc: `你不被單一形式綁住！今天可能在高鐵站或離島遇見黑丸，明天又想在台北點一杯四合一或泰奶混搭。對你而言，吃喝就是一場地理與味覺冒險。`,
+        quote: `「從台北巷弄一路踩點到金門、馬祖與嘉義高鐵，哪裡有仙草哪裡就是宇宙！」`,
+        advice: `推薦多配料混搭款（四合一、小紫蘇）及具備特殊區位話題的黑丸據點（離島／交通節點），雙品牌都值得交叉比較！`,
+        preferredBrand: `both`,
+        preferredTypes: [`門市`, `攤車`, `攤點`],
+        weights: { price: 55, efficiency: 70, aesthetic: 80, occasion: 92, quality: 75, novelty: 98 },
+        radar: [55, 70, 80, 92, 75, 98]
+      }
+    ];
+
+    /* Grounded Products Catalog (Strictly matching source files, marking unpriced items honestly) */
+    const PRODUCTS = [
+      {
+        id: `p_fullup_green_tea`,
+        brand: `滿上仙草`,
+        name: `初芽綠茶 / 高山金萱 / 蜜香紅茶`,
+        category: `純茶杯飲`,
+        priceText: `M $25 / L $30（來源實價）`,
+        isDemoPrice: false,
+        sourceNote: `SipSpot 滿上菜單摘要`,
+        desc: `入門價位最親民的茶飲基本款，適合日常高頻飲用或作為手搖基底。`,
+        scores: { price: 98, efficiency: 90, aesthetic: 60, occasion: 85, quality: 75, novelty: 35 }
+      },
+      {
+        id: `p_fullup_milk_tea`,
+        brand: `滿上仙草`,
+        name: `蜜香 / 果香 / 復刻奶茶`,
+        category: `懷舊奶茶`,
+        priceText: `M $45 / L $50（來源實價）`,
+        isDemoPrice: false,
+        sourceNote: `SipSpot 滿上菜單摘要`,
+        desc: `結合懷舊復刻風格與茶香層次，價格透明且適合午後解饞。`,
+        scores: { price: 78, efficiency: 82, aesthetic: 72, occasion: 84, quality: 74, novelty: 55 }
+      },
+      {
+        id: `p_fullup_century`,
+        brand: `滿上仙草`,
+        name: `百年仙草凍飲（TOP1 主打）`,
+        category: `招牌仙草飲`,
+        priceText: `來源未列售價（主打推薦品項）`,
+        isDemoPrice: true,
+        sourceNote: `滿上官網與 ShowTaiwan 報導（未刊載單杯售價）`,
+        desc: `手工熬煮蔗糖與蜂蜜，搭配冰沙狀仙草與 QQ 仙草凍，具現代飲品視覺與清涼口感。`,
+        scores: { price: 55, efficiency: 74, aesthetic: 95, occasion: 86, quality: 92, novelty: 92 }
+      },
+      {
+        id: `p_fullup_aiyu`,
+        brand: `滿上仙草`,
+        name: `青檸愛玉小紫蘇`,
+        category: `手作愛玉特調`,
+        priceText: `來源未列售價（主打推薦品項）`,
+        isDemoPrice: true,
+        sourceNote: `滿上官網與 ShowTaiwan 報導（未刊載單杯售價）`,
+        desc: `門市現場以愛玉子手洗天然愛玉凍，加入 100% 檸檬原汁與口感豐富的小紫蘇。`,
+        scores: { price: 52, efficiency: 68, aesthetic: 92, occasion: 80, quality: 96, novelty: 88 }
+      },
+      {
+        id: `p_fullup_4in1`,
+        brand: `滿上仙草`,
+        name: `仙草四合一 / 原茶四合一`,
+        category: `多配料混搭`,
+        priceText: `來源未列售價（主打推薦品項）`,
+        isDemoPrice: true,
+        sourceNote: `滿上官網主打商品頁（未刊載單杯售價）`,
+        desc: `一次集結多重咀嚼口感，滿足想在移動途中享受豐富飽足感的冒險派。`,
+        scores: { price: 60, efficiency: 78, aesthetic: 76, occasion: 88, quality: 78, novelty: 95 }
+      },
+      {
+        id: `p_blackball_bowl`,
+        brand: `黑丸嫩仙草`,
+        name: `關西傳統風味嫩仙草甜品`,
+        category: `碗裝經典甜品`,
+        priceText: `來源未列門市單碗售價（示範品項）`,
+        isDemoPrice: true,
+        sourceNote: `黑丸品牌故事與區位分析報告（報告載明碗裝甜品定位，未載門市價目表）`,
+        desc: `源自新竹關西的傳統嫩仙草工藝，主打餐後甜品、外帶與親友共享的經典碗裝體驗。`,
+        scores: { price: 70, efficiency: 72, aesthetic: 68, occasion: 90, quality: 90, novelty: 48 }
+      },
+      {
+        id: `p_blackball_brownsugar`,
+        brand: `黑丸嫩仙草`,
+        name: `養生黑糖磚 / 四合一黑糖磚`,
+        category: `線上沖泡常備`,
+        priceText: `官網標價 USD $7.61（來源實價）`,
+        isDemoPrice: false,
+        sourceNote: `黑丸官方商城（網頁顯示 USD 標價，系統不自行換算台幣）`,
+        desc: `可常備於辦公室與居家的沖泡式黑糖系列，兼顧便利保存與經典溫潤風味。`,
+        scores: { price: 76, efficiency: 86, aesthetic: 58, occasion: 74, quality: 84, novelty: 60 }
+      },
+      {
+        id: `p_blackball_mini`,
+        brand: `黑丸嫩仙草`,
+        name: `嫩仙草迷你組 (Grass Jelly-Mini)`,
+        category: `電商冷凍／團購組`,
+        priceText: `官網會員標價 USD $55.39（原標 USD $59.65）`,
+        isDemoPrice: false,
+        sourceNote: `黑丸官方商城（網頁顯示 USD 標價）`,
+        desc: `適合家庭聚會或辦公團體共享的多入組配置，免跑門市也能體驗黑丸嫩仙草。`,
+        scores: { price: 62, efficiency: 75, aesthetic: 66, occasion: 86, quality: 88, novelty: 72 }
+      }
+    ];
+
+    /* Grounded 44 Stores Database (35 BlackBall + 9 FullUp, with exact SipSpot coords ONLY for FullUp) */
+    const STORES = [
+      // BlackBall (35 entries from 黑.csv & 附錄A)
+      { id: `bb_01`, brand: `黑丸嫩仙草`, name: `新店大豐店`, city: `新北市`, district: `新店區`, addr: `新北市新店區大豐路45號`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_02`, brand: `黑丸嫩仙草`, name: `中和中正店`, city: `新北市`, district: `中和區`, addr: `新北市中和區中正路214號`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_03`, brand: `黑丸嫩仙草`, name: `板橋莊敬店`, city: `新北市`, district: `板橋區`, addr: `新北市板橋區莊敬路101號`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_04`, brand: `黑丸嫩仙草`, name: `台北內科店`, city: `臺北市`, district: `內湖區`, addr: `臺北市內湖區內湖路一段91巷5號`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_05`, brand: `黑丸嫩仙草`, name: `台北古亭店`, city: `臺北市`, district: `中正區`, addr: `臺北市中正區同安街65號1樓`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_06`, brand: `黑丸嫩仙草`, name: `新莊新泰店`, city: `新北市`, district: `新莊區`, addr: `新北市新莊區新泰路176號`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_07`, brand: `黑丸嫩仙草`, name: `臺北新明店`, city: `臺北市`, district: `內湖區`, addr: `臺北市內湖區新明路166號`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_08`, brand: `黑丸嫩仙草`, name: `中山榮星店`, city: `臺北市`, district: `中山區`, addr: `臺北市中山區五常街53巷11-1號`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: true, note: `共同行政區案例：巷弄型態門市（對照滿上松江路幹道門市）` },
+      { id: `bb_09`, brand: `黑丸嫩仙草`, name: `土城廣明店`, city: `新北市`, district: `土城區`, addr: `新北市土城區廣明街84號`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_10`, brand: `黑丸嫩仙草`, name: `五股明德`, city: `新北市`, district: `五股區`, addr: `新北市五股區明德路71號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_11`, brand: `黑丸嫩仙草`, name: `林口中正`, city: `新北市`, district: `林口區`, addr: `新北市林口區中正路219號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: true, note: `共同行政區配對（林口區：黑丸攤車 vs 滿上文化店）` },
+      { id: `bb_12`, brand: `黑丸嫩仙草`, name: `新莊民樂`, city: `新北市`, district: `新莊區`, addr: `新北市新莊區民樂街40號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_13`, brand: `黑丸嫩仙草`, name: `中壢莊敬`, city: `桃園市`, district: `中壢區`, addr: `桃園市中壢區莊敬路838巷18號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: true, note: `共同行政區案例（中壢區：雙攤車 vs 滿上內壢成章門市）` },
+      { id: `bb_14`, brand: `黑丸嫩仙草`, name: `中壢莒光`, city: `桃園市`, district: `中壢區`, addr: `桃園市中壢區莒光路94號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: true, note: `共同行政區案例（中壢區：雙攤車 vs 滿上內壢成章門市）` },
+      { id: `bb_15`, brand: `黑丸嫩仙草`, name: `三重重新`, city: `新北市`, district: `三重區`, addr: `新北市三重區重新路四段244巷50、52號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: true, note: `共同行政區配對（三重區：黑丸攤車 vs 滿上正義北店）` },
+      { id: `bb_16`, brand: `黑丸嫩仙草`, name: `平鎮文化`, city: `桃園市`, district: `平鎮區`, addr: `桃園市平鎮區文化街293號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_17`, brand: `黑丸嫩仙草`, name: `桃園蘆竹`, city: `桃園市`, district: `蘆竹區`, addr: `桃園市蘆竹區桃園街168號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_18`, brand: `黑丸嫩仙草`, name: `板橋溪崑`, city: `新北市`, district: `板橋區`, addr: `新北市板橋區溪崑二街10號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_19`, brand: `黑丸嫩仙草`, name: `桃園草漯`, city: `桃園市`, district: `觀音區`, addr: `桃園市觀音區四維路236號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_20`, brand: `黑丸嫩仙草`, name: `桃園觀音`, city: `桃園市`, district: `觀音區`, addr: `桃園市觀音區大福路100號`, type: `攤點`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_21`, brand: `黑丸嫩仙草`, name: `宜蘭礁溪`, city: `宜蘭縣`, district: `礁溪鄉`, addr: `宜蘭縣礁溪鄉礁溪路五段7號`, type: `攤點`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_22`, brand: `黑丸嫩仙草`, name: `南投投商`, city: `南投縣`, district: `南投市`, addr: `南投縣南投市三和二路80號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_23`, brand: `黑丸嫩仙草`, name: `彰化北斗`, city: `彰化縣`, district: `北斗鎮`, addr: `彰化縣北斗鎮光復路161號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_24`, brand: `黑丸嫩仙草`, name: `南投中寮`, city: `南投縣`, district: `中寮鄉`, addr: `南投縣中寮鄉永安街161號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_25`, brand: `黑丸嫩仙草`, name: `彰化竹塘`, city: `彰化縣`, district: `竹塘鄉`, addr: `彰化縣竹塘鄉中興街95號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_26`, brand: `黑丸嫩仙草`, name: `南投草屯`, city: `南投縣`, district: `草屯鎮`, addr: `南投縣草屯鎮育英街177號`, type: `攤點`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_27`, brand: `黑丸嫩仙草`, name: `彰化鹿港`, city: `彰化縣`, district: `鹿港鎮`, addr: `彰化縣鹿港鎮中山路325號`, type: `攤點`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_28`, brand: `黑丸嫩仙草`, name: `西螺大同店`, city: `雲林縣`, district: `西螺鎮`, addr: `雲林縣西螺鎮大同路19號`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_29`, brand: `黑丸嫩仙草`, name: `雲林虎尾`, city: `雲林縣`, district: `虎尾鎮`, addr: `雲林縣虎尾鎮頂溪里中興路1-21號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_30`, brand: `黑丸嫩仙草`, name: `台南佳里`, city: `臺南市`, district: `佳里區`, addr: `臺南市佳里區延平路66號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_31`, brand: `黑丸嫩仙草`, name: `嘉義八德`, city: `嘉義市`, district: `西區`, addr: `嘉義市西區八德路170號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_32`, brand: `黑丸嫩仙草`, name: `嘉義高鐵`, city: `嘉義縣`, district: `太保市`, addr: `嘉義縣太保市保鐵十二路108號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false, note: `特殊區位：以交通節點命名之攤車據點` },
+      { id: `bb_33`, brand: `黑丸嫩仙草`, name: `花蓮富國`, city: `花蓮縣`, district: `花蓮市`, addr: `花蓮縣花蓮市富國路63號`, type: `攤車`, lat: null, lng: null, hours: null, phone: null, shared: false },
+      { id: `bb_34`, brand: `黑丸嫩仙草`, name: `金門山外店`, city: `金門縣`, district: `金湖鎮`, addr: `金門縣金湖鎮中正路8-4號`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: false, note: `特殊區位：離島實體門市` },
+      { id: `bb_35`, brand: `黑丸嫩仙草`, name: `馬祖南竿店`, city: `連江縣`, district: `南竿鄉`, addr: `連江縣南竿鄉介壽村84號1樓`, type: `門市`, lat: null, lng: null, hours: null, phone: null, shared: false, note: `特殊區位：離島實體門市` },
+
+      // FullUp (9 entries from 滿.csv + exact coordinates/hours/phones from SipSpot)
+      { id: `fu_01`, brand: `滿上仙草`, name: `林口文化店`, city: `新北市`, district: `林口區`, addr: `新北市林口區文化二路一段242號`, type: `門市`, lat: 25.0728782, lng: 121.3703777, hours: `10:00–21:00`, phone: `02-2608-1232`, shared: true, note: `共同行政區配對（林口區：滿上門市 vs 黑丸攤車）` },
+      { id: `fu_02`, brand: `滿上仙草`, name: `台北延平北店`, city: `臺北市`, district: `大同區`, addr: `臺北市大同區延平北路二段227號`, type: `門市`, lat: 25.0602701, lng: 121.5114883, hours: `10:00–20:30`, phone: `02-2553-7900`, shared: false },
+      { id: `fu_03`, brand: `滿上仙草`, name: `台北松江店`, city: `臺北市`, district: `中山區`, addr: `臺北市中山區松江路58號`, type: `門市`, lat: 25.0487859, lng: 121.5327458, hours: `10:00–21:00`, phone: `02-2522-3669`, shared: true, note: `共同行政區案例：松江路幹道門市（對照黑丸中山榮星巷弄門市）` },
+      { id: `fu_04`, brand: `滿上仙草`, name: `三重正義北店`, city: `新北市`, district: `三重區`, addr: `新北市三重區正義北路231號1樓`, type: `門市`, lat: 25.0690676, lng: 121.4960269, hours: `10:30–21:00`, phone: `02-8985-5021`, shared: true, note: `共同行政區配對（三重區：滿上門市 vs 黑丸攤車）` },
+      { id: `fu_05`, brand: `滿上仙草`, name: `宜蘭復興店`, city: `宜蘭縣`, district: `宜蘭市`, addr: `宜蘭縣宜蘭市復興路一段110號1樓`, type: `門市`, lat: 24.7486039, lng: 121.7504533, hours: `10:00–20:00`, phone: `03-935-3335`, shared: false },
+      { id: `fu_06`, brand: `滿上仙草`, name: `羅東民權店`, city: `宜蘭縣`, district: `羅東鎮`, addr: `宜蘭縣羅東鎮民權路149號`, type: `門市`, lat: 24.6760653, lng: 121.7672345, hours: `10:00–19:00`, phone: `03-955-2003`, shared: false },
+      { id: `fu_07`, brand: `滿上仙草`, name: `八德興豐店`, city: `桃園市`, district: `八德區`, addr: `桃園市八德區興豐路710號`, type: `門市`, lat: 24.9310635, lng: 121.2968586, hours: `10:00–22:00`, phone: `03-368-7516`, shared: false },
+      { id: `fu_08`, brand: `滿上仙草`, name: `桃園大有店`, city: `桃園市`, district: `桃園區`, addr: `桃園市桃園區大有路438號1樓`, type: `門市`, lat: 25.0114676, lng: 121.3192614, hours: `10:00–21:00`, phone: `03-325-7222`, shared: false },
+      { id: `fu_09`, brand: `滿上仙草`, name: `內壢成章店`, city: `桃園市`, district: `中壢區`, addr: `桃園市中壢區成章一街135號`, type: `門市`, lat: 24.9761146, lng: 121.2559877, hours: `10:00–20:55`, phone: `03-451-6009`, shared: true, note: `共同行政區案例（中壢區：滿上門市 vs 兩座黑丸攤車）` }
+    ];
+
+    /* 9 Interactive Quiz Questions */
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        type: `image_cards`,
+        typeLabel: `圖像卡片選擇`,
+        dimension: `消費動機`,
+        title: `忙碌一天後想犒賞自己，哪一種仙草時刻最打動你？`,
+        hint: `直覺選出最符合你此刻渴望的消費情境。`,
+        options: [
+          {
+            value: `bowl_share`,
+            emoji: `🥣`,
+            title: `打開一碗傳統嫩仙草`,
+            sub: `坐在家裡或店內，慢慢品嚐關西傳統嫩仙草甜品`,
+            feedback: `你偏好具歸屬感與儀式感的碗裝甜品時刻！`,
+            deltas: { classic_guardian: 4, quality_connoisseur: 2, dims: { occasion: 18, quality: 16 } }
+          },
+          {
+            value: `cup_walk`,
+            emoji: `🧋`,
+            title: `手拿一杯冰沙仙草凍飲`,
+            sub: `邊逛街邊吸著冰涼仙草凍，拍照好看又立刻解渴`,
+            feedback: `現代手搖茶飲與清涼層次正是你的日常能量來源！`,
+            deltas: { trend_explorer: 4, efficiency_pragmatist: 2, dims: { aesthetic: 18, novelty: 15 } }
+          },
+          {
+            value: `daily_tea`,
+            emoji: `🍵`,
+            title: `來杯 25 元清爽純茶`,
+            sub: `高 CP 值、無負擔，天天喝荷包也不心疼`,
+            feedback: `精準控管預算又不妥協消暑感，精算師潛力浮現！`,
+            deltas: { cp_calculator: 4, efficiency_pragmatist: 2, dims: { price: 22, efficiency: 12 } }
+          },
+          {
+            value: `explore_new`,
+            emoji: `🧭`,
+            title: `去沒去過的據點踩點`,
+            sub: `不管攤車或離島門市，發現新據點就是最大樂趣`,
+            feedback: `你的消費動力來自對空間與新風味的好奇心！`,
+            deltas: { creative_adventurer: 4, trend_explorer: 2, dims: { novelty: 20, occasion: 14 } }
+          }
+        ]
+      },
+      {
+        id: `q2`,
+        type: `binary`,
+        typeLabel: `二選一快問快答`,
+        dimension: `生活型態`,
+        title: `你的日常消費動線比較接近哪一種？`,
+        hint: `二選一，看看你偏向高效率移動還是慢活體驗。`,
+        options: [
+          {
+            value: `fast_commute`,
+            emoji: `⚡`,
+            title: `A｜通勤順路快閃派`,
+            sub: `希望在捷運、主要幹道或街邊攤車 3 分鐘內拿了就走`,
+            feedback: `速度與地理可及性對你至關重要！`,
+            deltas: { efficiency_pragmatist: 4, cp_calculator: 2, dims: { efficiency: 22, occasion: 12 } }
+          },
+          {
+            value: `slow_alley`,
+            emoji: `🏮`,
+            title: `B｜巷弄散步尋寶派`,
+            sub: `願意走進復古文青店面或住宅巷弄，感受店家的溫度與細節`,
+            feedback: `空間故事與慢步調氛圍是你願意專程前往的理由。`,
+            deltas: { quality_connoisseur: 4, classic_guardian: 2, dims: { aesthetic: 20, quality: 14 } }
+          }
+        ]
+      },
+      {
+        id: `q3`,
+        type: `slider`,
+        typeLabel: `預算偏好滑桿`,
+        dimension: `價格敏感度`,
+        title: `單人日常買一杯飲品／甜品，你的理想價格心理區間是？`,
+        hint: `拖曳滑桿調整區間（對照滿上實載菜單 $25–$50 與進階特調帶）。`,
+        min: 1,
+        max: 4,
+        step: 1,
+        defaultVal: 2,
+        labels: [`25–30 元純茶級`, `35–50 元奶茶級`, `重視體驗不設限`, `團購/居家備品級`],
+        descs: [
+          `極致重視價格敏感度！完全對齊滿上 M/L $25–$30 原茶高 CP 區間。`,
+          `均衡預算區間！如滿上復刻/蜜香奶茶 M $45 / L $50 的日常甜蜜點。`,
+          `只要原料真實、口感驚豔，你更在乎整體價值而非單純低價。`,
+          `偏好一次備足！像黑丸電商黑糖磚 (USD $7.61) 或迷你組多人分享。`
+        ]
+      },
+      {
+        id: `q4`,
+        type: `emoji`,
+        typeLabel: `Emoji 機能投票`,
+        dimension: `功能偏好`,
+        title: `今天點仙草或茶飲，你最需要它發揮什麼功能？`,
+        hint: `選一個最代表你需求的 Emoji！`,
+        options: [
+          {
+            value: `cooling`,
+            emoji: `🧊`,
+            title: `瞬間消暑解熱`,
+            sub: `冰沙仙草、檸檬原汁一喝就降溫`,
+            feedback: `清爽機能滿分！夏季解方正是仙草的原初使命。`,
+            deltas: { trend_explorer: 3, efficiency_pragmatist: 2, dims: { occasion: 16, novelty: 10 } }
+          },
+          {
+            value: `chewy`,
+            emoji: `🧋`,
+            title: `豐富咀嚼飽足`,
+            sub: `嫩仙草、愛玉、小紫蘇、四合一料多滿足`,
+            feedback: `多層次口感控上線！咀嚼本身就是一種療癒。`,
+            deltas: { creative_adventurer: 4, classic_guardian: 2, dims: { novelty: 16, occasion: 14 } }
+          },
+          {
+            value: `natural`,
+            emoji: `🌿`,
+            title: `天然無負擔安心`,
+            sub: `重視銅鑼有機種植、手洗愛玉或純粹黑糖`,
+            feedback: `原料透明與食安安心感是你最看重的指標！`,
+            deltas: { quality_connoisseur: 4, classic_guardian: 3, dims: { quality: 24, aesthetic: 10 } }
+          },
+          {
+            value: `value_daily`,
+            emoji: `🪙`,
+            title: `日常解渴無壓力`,
+            sub: `每天喝一杯也不傷荷包的實用選擇`,
+            feedback: `高頻實惠機能獲勝！`,
+            deltas: { cp_calculator: 4, efficiency_pragmatist: 3, dims: { price: 20, efficiency: 16 } }
+          }
+        ]
+      },
+      {
+        id: `q5`,
+        type: `style_match`,
+        typeLabel: `空間視覺風格配對`,
+        dimension: `視覺與場域偏好`,
+        title: `哪一種店面視覺與場域，最會讓你停下腳步？`,
+        hint: `雙品牌的實體據點各自展現截然不同的都市風景。`,
+        options: [
+          {
+            value: `retro_literary`,
+            emoji: `🎨`,
+            title: `懷舊文青茶飲店`,
+            sub: `復古吊扇、街邊吊燈與封口膜插畫（滿上品牌風格）`,
+            feedback: `文青美感與新舊交替的記憶點成功吸引你的目光！`,
+            deltas: { quality_connoisseur: 4, trend_explorer: 3, dims: { aesthetic: 24, quality: 10 } }
+          },
+          {
+            value: `street_cart`,
+            emoji: `🚐`,
+            title: `機動親民街邊攤車`,
+            sub: `駐點社區街道或商圈旁，輕鬆停靠外帶（黑丸 54.3% 據點型態）`,
+            feedback: `接地氣的街邊彈性最符合高效率與親民生活圈！`,
+            deltas: { efficiency_pragmatist: 4, cp_calculator: 3, dims: { efficiency: 20, price: 14 } }
+          },
+          {
+            value: `cozy_dessert`,
+            emoji: `🏠`,
+            title: `社區巷弄甜品門市`,
+            sub: `適合全家人或鄰居一起帶碗嫩仙草回家的溫馨店面`,
+            feedback: `溫暖穩定的鄰里甜品店是你心中的經典風景！`,
+            deltas: { classic_guardian: 4, quality_connoisseur: 2, dims: { occasion: 18, quality: 14 } }
+          },
+          {
+            value: `special_node`,
+            emoji: `✈️`,
+            title: `交通節點或離島地標`,
+            sub: `在高鐵站或金門、馬祖旅行途中巧遇熟悉的仙草招牌`,
+            feedback: `把地方飲食帶入旅行記憶，十足冒險家視角！`,
+            deltas: { creative_adventurer: 4, trend_explorer: 2, dims: { novelty: 22, occasion: 14 } }
+          }
+        ]
+      },
+      {
+        id: `q6`,
+        type: `swipe`,
+        typeLabel: `傾向滑動選擇`,
+        dimension: `原料與工藝重視度`,
+        title: `面對「原料產地與手作細節」，你的真實態度是？`,
+        hint: `點選左、中、右三段立場，表達你的消費主張。`,
+        options: [
+          {
+            value: `origin_strict`,
+            emoji: `⬅️ 產地執著`,
+            title: `非常在意產地與手作`,
+            sub: `會特別留意「苗栗銅鑼有機仙草」或「門市手洗愛玉子」`,
+            feedback: `你對土地原料與製程細節具有極高敏感度！`,
+            deltas: { quality_connoisseur: 4, classic_guardian: 2, dims: { quality: 24, aesthetic: 12 } }
+          },
+          {
+            value: `balanced_taste`,
+            emoji: `⏺️ 風味均衡`,
+            title: `好吃穩定最重要`,
+            sub: `只要配方經典、衛生安全，哪裡產的都樂意試`,
+            feedback: `務實而開放，重視整體均衡體驗！`,
+            deltas: { classic_guardian: 3, efficiency_pragmatist: 3, dims: { efficiency: 14, occasion: 14 } }
+          },
+          {
+            value: `mix_fun`,
+            emoji: `➡️ 混搭趣味`,
+            title: `更在乎驚喜組合`,
+            sub: `比起單一產地，更想試試芋圓、小紫蘇、泰奶等創意碰撞`,
+            feedback: `趣味與創意組合優先，探索欲爆棚！`,
+            deltas: { creative_adventurer: 4, trend_explorer: 3, dims: { novelty: 24, aesthetic: 10 } }
+          }
+        ]
+      },
+      {
+        id: `q7`,
+        type: `image_cards`,
+        typeLabel: `使用情境選擇`,
+        dimension: `消費場景`,
+        title: `你最常在以下哪個情境下買仙草？`,
+        hint: `這將決定我們如何替你媒合「碗裝甜品」或「杯裝茶飲」。`,
+        options: [
+          {
+            value: `office_group`,
+            emoji: `🧑‍💻`,
+            title: `上班／讀書午後提神`,
+            sub: `辦公室揪團或獨自買杯茶飲配點心`,
+            feedback: `杯裝手搖茶飲與常備沖泡品最契合你的午後時光！`,
+            deltas: { efficiency_pragmatist: 3, cp_calculator: 3, dims: { efficiency: 18, price: 12 } }
+          },
+          {
+            value: `after_dinner`,
+            emoji: `🌙`,
+            title: `晚餐後與親友共享`,
+            sub: `外帶碗裝嫩仙草回家當飯後甜點`,
+            feedback: `共享情境讓碗裝甜品與多人組優勢完全發揮！`,
+            deltas: { classic_guardian: 4, quality_connoisseur: 2, dims: { occasion: 22, quality: 12 } }
+          },
+          {
+            value: `weekend_date`,
+            emoji: `📸`,
+            title: `假日逛街隨手解渴`,
+            sub: `和朋友穿梭商圈時來杯清涼招牌凍飲`,
+            feedback: `高顏值與清涼口碑飲品是假日最佳夥伴！`,
+            deltas: { trend_explorer: 4, creative_adventurer: 2, dims: { aesthetic: 18, novelty: 14 } }
+          },
+          {
+            value: `travel_trip`,
+            emoji: `🧳`,
+            title: `跨縣市旅行順遊`,
+            sub: `搭高鐵或離島旅遊時順手探索在地或連鎖據點`,
+            feedback: `跨區旅行視角讓全臺 13 縣市據點都成為你的探險地圖！`,
+            deltas: { creative_adventurer: 4, quality_connoisseur: 2, dims: { novelty: 20, occasion: 16 } }
+          }
+        ]
+      },
+      {
+        id: `q8`,
+        type: `mock_cart`,
+        typeLabel: `模擬購物點單（請選 2 項）`,
+        dimension: `實際商品偏好`,
+        title: `模擬點單時間！請從來源真實商品中挑選 2 樣放入虛擬籃子`,
+        hint: `我們將依據你實際勾選的商品屬性，微調最終推薦排序。`,
+        items: [
+          { id: `p_fullup_green_tea`, label: `滿上｜初芽綠茶 / 金萱 (M $25 / L $30)`, tag: `高CP純茶` },
+          { id: `p_fullup_milk_tea`, label: `滿上｜復刻 / 蜜香奶茶 (M $45 / L $50)`, tag: `懷舊奶茶` },
+          { id: `p_fullup_century`, label: `滿上｜百年仙草凍飲 (主打・未列售價)`, tag: `招牌TOP1` },
+          { id: `p_fullup_aiyu`, label: `滿上｜青檸愛玉小紫蘇 (主打・未列售價)`, tag: `手洗天然` },
+          { id: `p_blackball_bowl`, label: `黑丸｜關西傳統嫩仙草甜品 (門市主打)`, tag: `經典碗裝` },
+          { id: `p_blackball_brownsugar`, label: `黑丸｜養生黑糖磚 / 四合一 (官網 USD $7.61)`, tag: `居家沖泡` }
+        ]
+      },
+      {
+        id: `q9`,
+        type: `budget_alloc`,
+        typeLabel: `權重比例配置（總計須為 100%）`,
+        dimension: `綜合決策權重`,
+        title: `最後一題！請將 100% 決策權重分配給四項消費原則`,
+        hint: `調整滑桿決定你在「價格划算 / 原料品質 / 方便快速 / 新奇體驗」的比重（系統自動平衡總和為 100%）。`
+      }
+    ];
+
+    const KNOWLEDGE_CARDS = [
+      {
+        title: `📍 中山區對照：巷弄甜品 vs 幹道茶飲`,
+        body: `黑丸「中山榮星店」位於五常街 53 巷 11-1 號（巷弄地址）；滿上「台北松江店」位於松江路 58 號（主要幹道）。同為實體門市，卻呈現截然不同的臨街尺度假設。`
+      },
+      {
+        title: `🚐 中壢區對照：雙攤車 vs 單門市`,
+        body: `桃園市中壢區出現 2 座黑丸攤車（中壢莊敬、中壢莒光）與 1 家滿上門市（內壢成章店），展現攤車彈性選址與門市深耕的型態對比。`
+      },
+      {
+        title: `🌿 原料產地釐清：銅鑼 ≠ 獅潭`,
+        body: `滿上品牌資料標註採用「苗栗銅鑼」有機仙草；黑丸創始故事源自「新竹關西」；而獅潭鄉（星仙草、仙山仙草等）則為地方觀光飲食延伸案例，三者各有脈絡不可混同。`
+      },
+      {
+        title: `💼 黑丸官方公布街邊加盟數據`,
+        body: `總投入約 180 萬（加盟金 20 + 設備 80 + 裝修 70 + 招牌 10 萬），需 25–35 坪、專職 2–3 人、訓練 120–150 小時、兩年合約、官方預估平均毛利率約 60%。`
+      }
+    ];
+
+    const MISSIONS = [
+      { id: `m_quiz`, title: `完成「消費人格測驗」並解鎖原型`, xp: 100 },
+      { id: `m_fav_prod`, title: `收藏至少 1 項喜愛商品`, xp: 40 },
+      { id: `m_fav_store`, title: `收藏至少 1 間感興趣門市或攤車`, xp: 40 },
+      { id: `m_visit_store`, title: `實地到訪後主動點擊「我已造訪打卡」`, xp: 80 },
+      { id: `m_compare`, title: `開啟雙品牌空間／商業模式對照表`, xp: 40 }
+    ];
+
+    /* ==================== 2. APP STATE & PERSISTENCE ==================== */
+    const DEFAULT_STATE = {
+      activeMode: `home`,
+      quizStep: 0,
+      answers: {
+        q3: 2,
+        q8: [],
+        q9: { price: 25, quality: 25, efficiency: 25, novelty: 25 }
+      },
+      personaId: null,
+      radarScores: [70, 70, 70, 70, 70, 70],
+      topProductIds: [],
+      favoriteProducts: [],
+      favoriteStores: [],
+      visitedStores: [],
+      comparedOpened: false,
+      openerIndex: 0
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let userCoords = null; // In-memory only (not persisted unless needed; respects privacy)
+    let currentRandomStoreId = null;
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+            if (!appState.answers) appState.answers = JSON.parse(JSON.stringify(DEFAULT_STATE.answers));
+            if (!appState.answers.q8) appState.answers.q8 = [];
+            if (!appState.answers.q9) appState.answers.q9 = { price: 25, quality: 25, efficiency: 25, novelty: 25 };
+            if (!Array.isArray(appState.favoriteProducts)) appState.favoriteProducts = [];
+            if (!Array.isArray(appState.favoriteStores)) appState.favoriteStores = [];
+            if (!Array.isArray(appState.visitedStores)) appState.visitedStores = [];
+          }
+        }
+      } catch (err) {
+        // Fallback safely to default state
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Non-blocking save fallback
+      }
+    }
+
+    /* ==================== 3. NAVIGATION & GAMIFICATION ==================== */
+    function switchMode(mode) {
+      const modes = [`home`, `quiz`, `result`, `universe`];
+      if (!modes.includes(mode)) return;
+
+      appState.activeMode = mode;
+      modes.forEach(function(m) {
+        const viewEl = document.getElementById(`view-` + m);
+        const navBtn = document.getElementById(`nav-btn-` + m);
+        if (viewEl) viewEl.classList.toggle(`is-active`, m === mode);
+        if (navBtn) navBtn.classList.toggle(`is-active`, m === mode);
+      });
+
+      if (mode === `quiz`) renderQuizStep();
+      if (mode === `result`) renderResultView();
+      if (mode === `universe`) renderUniverseView();
+      if (mode === `home`) renderHomeWidgets();
+
+      persistState();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function computeGamificationStats() {
+      const done = {
+        m_quiz: Boolean(appState.personaId),
+        m_fav_prod: appState.favoriteProducts.length > 0,
+        m_fav_store: appState.favoriteStores.length > 0,
+        m_visit_store: appState.visitedStores.length > 0,
+        m_compare: Boolean(appState.comparedOpened)
+      };
+      let xp = 0;
+      let count = 0;
+      MISSIONS.forEach(function(m) {
+        if (done[m.id]) {
+          xp += m.xp;
+          count += 1;
+        }
+      });
+      return { done: done, xp: xp, count: count };
+    }
+
+    function updateHeaderGamification() {
+      const stats = computeGamificationStats();
+      const pill = document.getElementById(`header-xp-pill`);
+      if (pill) {
+        pill.textContent = `XP ${stats.xp}｜徽章 ${stats.count}/${MISSIONS.length}`;
+      }
+    }
+
+    /* ==================== 4. HOME WIDGETS & PARALLAX ==================== */
+    function renderHomeWidgets() {
+      const openerEl = document.getElementById(`hero-opener-text`);
+      if (openerEl) {
+        const idx = appState.openerIndex % OPENERS.length;
+        openerEl.textContent = OPENERS[idx];
+      }
+
+      const ctaDesc = document.getElementById(`home-quiz-cta-desc`);
+      if (ctaDesc) {
+        if (appState.personaId) {
+          const p = PERSONAS.find(function(x) { return x.id === appState.personaId; });
+          ctaDesc.textContent = p ? `你已解鎖「${p.name}」— 點此可重新挑戰或調整答案。` : `從動機、生活節奏到模擬點單，配對雙品牌推薦。`;
+        } else if (appState.quizStep > 0) {
+          ctaDesc.textContent = `偵測到上次進度（第 ${appState.quizStep + 1} 題），點擊接續測驗！`;
+        }
+      }
+
+      const shelf = document.getElementById(`home-badge-shelf`);
+      if (shelf) {
+        const stats = computeGamificationStats();
+        shelf.innerHTML = MISSIONS.map(function(m) {
+          const unlocked = stats.done[m.id];
+          return `<span class="achieve-badge ${unlocked ? `is-unlocked` : ``}">${unlocked ? `✓` : `○`} ${m.title}</span>`;
+        }).join(``);
+      }
+
+      const savedBtn = document.getElementById(`home-saved-result-btn`);
+      if (savedBtn) {
+        savedBtn.textContent = appState.personaId ? `查看我的人格報告` : `預覽人格報告頁`;
+      }
+      updateHeaderGamification();
+    }
+
+    function cycleOpener() {
+      appState.openerIndex = (appState.openerIndex + 1) % OPENERS.length;
+      renderHomeWidgets();
+      persistState();
+    }
+
+    function startOrResumeQuiz() {
+      if (appState.personaId && appState.quizStep >= QUIZ_QUESTIONS.length) {
+        appState.quizStep = 0;
+      }
+      switchMode(`quiz`);
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認清除`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設探索紀錄`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      userCoords = null;
+      persistState();
+      renderHomeWidgets();
+      const msg = document.getElementById(`home-reset-msg`);
+      if (msg) {
+        msg.textContent = `✓ 已清除本次探索紀錄與測驗作答，隨時可以重新開始。`;
+        msg.classList.remove(`hidden`);
+      }
+    }
+
+    function initParallax() {
+      const container = document.getElementById(`parallax-container`);
+      if (!container) return;
+      const reduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      if (reduced) return;
+
+      container.addEventListener(`mousemove`, function(e) {
+        const rect = container.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const layers = container.querySelectorAll(`.parallax-layer`);
+        layers.forEach(function(layer) {
+          const depth = Number(layer.getAttribute(`data-depth`) || 10);
+          layer.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(ny * depth).toFixed(1)}px, 0)`;
+        });
+      });
+
+      container.addEventListener(`mouseleave`, function() {
+        const layers = container.querySelectorAll(`.parallax-layer`);
+        layers.forEach(function(layer) {
+          layer.style.transform = `translate3d(0, 0, 0)`;
+        });
+      });
+    }
+
+    /* ==================== 5. QUIZ ENGINE ==================== */
+    function renderQuizStep() {
+      const activePanel = document.getElementById(`quiz-active-panel`);
+      const analysisPanel = document.getElementById(`quiz-analysis-panel`);
+      if (activePanel) activePanel.classList.remove(`hidden`);
+      if (analysisPanel) analysisPanel.classList.add(`hidden`);
+
+      const step = Math.max(0, Math.min(appState.quizStep, QUIZ_QUESTIONS.length - 1));
+      appState.quizStep = step;
+      const q = QUIZ_QUESTIONS[step];
+
+      const counterEl = document.getElementById(`quiz-step-counter`);
+      const badgeEl = document.getElementById(`quiz-type-badge`);
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+      const barEl = document.getElementById(`quiz-progress-bar`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      const pct = Math.round(((step + 1) / QUIZ_QUESTIONS.length) * 100);
+      if (counterEl) counterEl.textContent = `第 ${step + 1} 題 / 共 ${QUIZ_QUESTIONS.length} 題`;
+      if (badgeEl) badgeEl.textContent = `${q.typeLabel}・${q.dimension}`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+      if (prevBtn) prevBtn.disabled = step === 0;
+      if (nextBtn) nextBtn.textContent = step === QUIZ_QUESTIONS.length - 1 ? `完成並解鎖人格 ✨` : `下一題 →`;
+
+      const mount = document.getElementById(`quiz-question-mount`);
+      if (!mount) return;
+
+      let bodyHtml = `
+        <h2 class="question-title">${q.title}</h2>
+        <p class="question-hint">${q.hint}</p>
+      `;
+
+      const savedVal = appState.answers[q.id];
+
+      if (q.type === `image_cards` || q.type === `emoji` || q.type === `style_match` || q.type === `swipe`) {
+        bodyHtml += `<div class="options-grid">`;
+        q.options.forEach(function(opt) {
+          const isSel = savedVal === opt.value;
+          bodyHtml += `
+            <button type="button" class="option-card ${isSel ? `is-selected` : ``}" onclick="selectQuizOption('${q.id}', '${opt.value}')">
+              <span class="option-emoji">${opt.emoji}</span>
+              <span class="option-title">${opt.title}</span>
+              <span class="option-sub">${opt.sub}</span>
+            </button>
+          `;
+        });
+        bodyHtml += `</div>`;
+      } else if (q.type === `binary`) {
+        bodyHtml += `<div class="options-grid is-two-col">`;
+        q.options.forEach(function(opt) {
+          const isSel = savedVal === opt.value;
+          bodyHtml += `
+            <button type="button" class="option-card ${isSel ? `is-selected` : ``}" onclick="selectQuizOption('${q.id}', '${opt.value}')">
+              <span class="option-emoji">${opt.emoji}</span>
+              <span class="option-title">${opt.title}</span>
+              <span class="option-sub">${opt.sub}</span>
+            </button>
+          `;
+        });
+        bodyHtml += `</div>`;
+      } else if (q.type === `slider`) {
+        const val = typeof savedVal === `number` ? savedVal : q.defaultVal;
+        appState.answers[q.id] = val;
+        bodyHtml += `
+          <div class="slider-panel">
+            <label class="field-label" for="quiz-budget-slider">選擇心理價格帶（1–4 階）</label>
+            <input type="range" class="slider-input" id="quiz-budget-slider" min="${q.min}" max="${q.max}" step="${q.step}" value="${val}" oninput="handleQuizSlider(this.value)">
+            <div class="slider-labels">
+              ${q.labels.map(function(lbl) { return `<span>${lbl}</span>`; }).join(``)}
+            </div>
+            <div class="slider-readout" id="quiz-slider-readout">
+              <strong style="color: var(--cyan);">${q.labels[val - 1]}</strong>
+              <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">${q.descs[val - 1]}</p>
+            </div>
+          </div>
+        `;
+      } else if (q.type === `mock_cart`) {
+        const picks = Array.isArray(savedVal) ? savedVal : [];
+        bodyHtml += `<div class="options-grid">`;
+        q.items.forEach(function(item) {
+          const isSel = picks.includes(item.id);
+          bodyHtml += `
+            <button type="button" class="option-card ${isSel ? `is-selected` : ``}" onclick="toggleMockCartItem('${item.id}')">
+              <span class="mini-tag is-fullup">${item.tag}</span>
+              <span class="option-title">${item.label}</span>
+              <span class="option-sub">${isSel ? `✓ 已加入模擬購物籃` : `點擊加入比較籃（已選 ${picks.length}/2）`}</span>
+            </button>
+          `;
+        });
+        bodyHtml += `</div>`;
+      } else if (q.type === `budget_alloc`) {
+        const alloc = savedVal || { price: 25, quality: 25, efficiency: 25, novelty: 25 };
+        const fields = [
+          { key: `price`, name: `💰 價格划算` },
+          { key: `quality`, name: `🌿 原料品質` },
+          { key: `efficiency`, name: `⚡ 方便快速` },
+          { key: `novelty`, name: `✨ 新奇體驗` }
+        ];
+        bodyHtml += `<div class="alloc-grid">`;
+        fields.forEach(function(f) {
+          bodyHtml += `
+            <div class="alloc-item">
+              <div class="alloc-header">
+                <label for="alloc-${f.key}">${f.name}</label>
+                <span class="alloc-val" data-alloc-val="${f.key}">${alloc[f.key]}%</span>
+              </div>
+              <input type="range" class="slider-input" id="alloc-${f.key}" min="0" max="100" step="5" value="${alloc[f.key]}" oninput="handleBudgetAlloc('${f.key}', this.value)">
+            </div>
+          `;
+        });
+        bodyHtml += `</div>`;
+      }
+
+      mount.innerHTML = bodyHtml;
+      updateQuizFeedbackBar(q);
+    }
+
+    function updateQuizFeedbackBar(q) {
+      const fb = document.getElementById(`quiz-feedback-bar`);
+      if (!fb) return;
+      const val = appState.answers[q.id];
+      if (q.options && val) {
+        const found = q.options.find(function(o) { return o.value === val; });
+        if (found) {
+          fb.innerHTML = `<span>💡 ${found.feedback}</span>`;
+          return;
+        }
+      }
+      if (q.id === `q8`) {
+        const count = Array.isArray(val) ? val.length : 0;
+        fb.innerHTML = `<span>🛒 已選擇 ${count}/2 項模擬點單商品${count === 2 ? `（已滿足條件，可按完成！）` : `（請任選 2 項）`}</span>`;
+        return;
+      }
+      if (q.id === `q9`) {
+        const a = appState.answers.q9;
+        fb.innerHTML = `<span>⚖️ 目前比重：價格 ${a.price}%・品質 ${a.quality}%・效率 ${a.efficiency}%・新奇 ${a.novelty}%（總和 100%）</span>`;
+        return;
+      }
+      fb.innerHTML = `<span>💬 選擇你的偏好，將自動儲存進工作階段狀態。</span>`;
+    }
+
+    function selectQuizOption(qId, val) {
+      appState.answers[qId] = val;
+      persistState();
+      renderQuizStep();
+    }
+
+    function handleQuizSlider(rawVal) {
+      const v = Number(rawVal);
+      appState.answers.q3 = v;
+      const q = QUIZ_QUESTIONS[2];
+      const readout = document.getElementById(`quiz-slider-readout`);
+      if (readout && q) {
+        readout.innerHTML = `
+          <strong style="color: var(--cyan);">${q.labels[v - 1]}</strong>
+          <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">${q.descs[v - 1]}</p>
+        `;
+      }
+      persistState();
+    }
+
+    function toggleMockCartItem(prodId) {
+      let picks = Array.isArray(appState.answers.q8) ? appState.answers.q8.slice() : [];
+      if (picks.includes(prodId)) {
+        picks = picks.filter(function(id) { return id !== prodId; });
+      } else {
+        if (picks.length >= 2) picks.shift();
+        picks.push(prodId);
+      }
+      appState.answers.q8 = picks;
+      persistState();
+      renderQuizStep();
+    }
+
+    function handleBudgetAlloc(changedKey, rawVal) {
+      const targetVal = Math.max(0, Math.min(100, Number(rawVal)));
+      const alloc = Object.assign({}, appState.answers.q9);
+      const keys = [`price`, `quality`, `efficiency`, `novelty`];
+      const others = keys.filter(function(k) { return k !== changedKey; });
+
+      alloc[changedKey] = targetVal;
+      let remainder = 100 - targetVal;
+      const otherSum = others.reduce(function(acc, k) { return acc + alloc[k]; }, 0);
+
+      if (otherSum === 0) {
+        const share = Math.floor(remainder / 3);
+        others.forEach(function(k, idx) {
+          alloc[k] = idx === 2 ? remainder - share * 2 : share;
+        });
+      } else {
+        let distributed = 0;
+        others.forEach(function(k, idx) {
+          if (idx === others.length - 1) {
+            alloc[k] = Math.max(0, remainder - distributed);
+          } else {
+            const v = Math.round((alloc[k] / otherSum) * remainder);
+            alloc[k] = v;
+            distributed += v;
+          }
+        });
+      }
+
+      appState.answers.q9 = alloc;
+      keys.forEach(function(k) {
+        const slider = document.getElementById(`alloc-` + k);
+        const span = document.querySelector(`[data-alloc-val="` + k + `"]`);
+        if (slider && k !== changedKey) slider.value = alloc[k];
+        if (span) span.textContent = alloc[k] + `%`;
+      });
+      updateQuizFeedbackBar(QUIZ_QUESTIONS[8]);
+      persistState();
+    }
+
+    function prevQuestion() {
+      if (appState.quizStep > 0) {
+        appState.quizStep -= 1;
+        persistState();
+        renderQuizStep();
+      }
+    }
+
+    function nextQuestion() {
+      const q = QUIZ_QUESTIONS[appState.quizStep];
+      const fb = document.getElementById(`quiz-feedback-bar`);
+      if (q.options && !appState.answers[q.id]) {
+        if (fb) fb.innerHTML = `<span style="color: var(--warning);">⚠️ 請先點選一個選項再繼續下一題喔！</span>`;
+        return;
+      }
+      if (q.id === `q8` && (!Array.isArray(appState.answers.q8) || appState.answers.q8.length < 2)) {
+        if (fb) fb.innerHTML = `<span style="color: var(--warning);">⚠️ 請挑選 2 樣模擬商品再完成測驗！</span>`;
+        return;
+      }
+
+      if (appState.quizStep < QUIZ_QUESTIONS.length - 1) {
+        appState.quizStep += 1;
+        persistState();
+        renderQuizStep();
+      } else {
+        runQuizAnalysisAnimation();
+      }
+    }
+
+    /* ==================== 6. SCORING & ANALYSIS ==================== */
+    function runQuizAnalysisAnimation() {
+      const activePanel = document.getElementById(`quiz-active-panel`);
+      const analysisPanel = document.getElementById(`quiz-analysis-panel`);
+      const statusText = document.getElementById(`analysis-status-text`);
+      if (activePanel) activePanel.classList.add(`hidden`);
+      if (analysisPanel) analysisPanel.classList.remove(`hidden`);
+
+      computePersonaAndProducts();
+
+      const steps = [
+        `正在探索你的消費偏好……`,
+        `正在分析你的生活風格……`,
+        `正在配對適合你的商品……`,
+        `你的專屬消費人格已解鎖！`
+      ];
+
+      let i = 0;
+      if (statusText) statusText.textContent = steps[0];
+
+      const timer = setInterval(function() {
+        i += 1;
+        if (i < steps.length) {
+          if (statusText) statusText.textContent = steps[i];
+        } else {
+          clearInterval(timer);
+          switchMode(`result`);
+        }
+      }, 620);
+    }
+
+    function computePersonaAndProducts() {
+      const pScores = {
+        cp_calculator: 0,
+        quality_connoisseur: 0,
+        trend_explorer: 0,
+        efficiency_pragmatist: 0,
+        classic_guardian: 0,
+        creative_adventurer: 0
+      };
+      const dimSums = { price: 40, efficiency: 40, aesthetic: 40, occasion: 40, quality: 40, novelty: 40 };
+
+      // Q1, Q2, Q4, Q5, Q6, Q7
+      [`q1`, `q2`, `q4`, `q5`, `q6`, `q7`].forEach(function(qId) {
+        const q = QUIZ_QUESTIONS.find(function(x) { return x.id === qId; });
+        const ans = appState.answers[qId];
+        if (!q || !q.options) return;
+        const opt = q.options.find(function(o) { return o.value === ans; });
+        if (!opt || !opt.deltas) return;
+        Object.keys(opt.deltas).forEach(function(k) {
+          if (k === `dims`) {
+            Object.keys(opt.deltas.dims).forEach(function(dk) {
+              dimSums[dk] = Math.min(98, dimSums[dk] + opt.deltas.dims[dk]);
+            });
+          } else if (pScores[k] !== undefined) {
+            pScores[k] += opt.deltas[k];
+          }
+        });
+      });
+
+      // Q3 Slider
+      const q3 = Number(appState.answers.q3 || 2);
+      if (q3 === 1) { pScores.cp_calculator += 5; pScores.efficiency_pragmatist += 2; dimSums.price = Math.min(98, dimSums.price + 24); }
+      if (q3 === 2) { pScores.classic_guardian += 3; pScores.cp_calculator += 2; dimSums.price = Math.min(98, dimSums.price + 12); }
+      if (q3 === 3) { pScores.quality_connoisseur += 4; pScores.trend_explorer += 3; dimSums.quality = Math.min(98, dimSums.quality + 18); }
+      if (q3 === 4) { pScores.classic_guardian += 3; pScores.creative_adventurer += 2; dimSums.occasion = Math.min(98, dimSums.occasion + 16); }
+
+      // Q8 Mock Cart
+      const cart = Array.isArray(appState.answers.q8) ? appState.answers.q8 : [];
+      if (cart.includes(`p_fullup_green_tea`)) pScores.cp_calculator += 3;
+      if (cart.includes(`p_fullup_milk_tea`)) pScores.classic_guardian += 2;
+      if (cart.includes(`p_fullup_century`)) pScores.trend_explorer += 3;
+      if (cart.includes(`p_fullup_aiyu`)) pScores.quality_connoisseur += 3;
+      if (cart.includes(`p_blackball_bowl`)) pScores.classic_guardian += 3;
+      if (cart.includes(`p_blackball_brownsugar`)) pScores.efficiency_pragmatist += 2;
+
+      // Q9 Budget Allocation
+      const alloc = appState.answers.q9 || { price: 25, quality: 25, efficiency: 25, novelty: 25 };
+      pScores.cp_calculator += alloc.price * 0.08;
+      pScores.quality_connoisseur += alloc.quality * 0.08;
+      pScores.efficiency_pragmatist += alloc.efficiency * 0.08;
+      pScores.creative_adventurer += alloc.novelty * 0.08;
+      pScores.trend_explorer += (alloc.novelty + alloc.quality) * 0.03;
+      pScores.classic_guardian += (alloc.quality + alloc.price) * 0.03;
+
+      dimSums.price = Math.min(98, Math.round(dimSums.price * 0.7 + alloc.price * 0.8));
+      dimSums.quality = Math.min(98, Math.round(dimSums.quality * 0.7 + alloc.quality * 0.8));
+      dimSums.efficiency = Math.min(98, Math.round(dimSums.efficiency * 0.7 + alloc.efficiency * 0.8));
+      dimSums.novelty = Math.min(98, Math.round(dimSums.novelty * 0.7 + alloc.novelty * 0.8));
+
+      // Winner Persona
+      let bestId = `quality_connoisseur`;
+      let bestScore = -1;
+      Object.keys(pScores).forEach(function(pid) {
+        if (pScores[pid] > bestScore) {
+          bestScore = pScores[pid];
+          bestId = pid;
+        }
+      });
+
+      appState.personaId = bestId;
+      appState.radarScores = [
+        dimSums.price,
+        dimSums.efficiency,
+        dimSums.aesthetic,
+        dimSums.occasion,
+        dimSums.quality,
+        dimSums.novelty
+      ];
+
+      // Multi-dimensional weighted product ranking
+      const rankedProducts = PRODUCTS.map(function(prod) {
+        const cartBonus = cart.includes(prod.id) ? 18 : 0;
+        const score =
+          prod.scores.price * (dimSums.price / 100) +
+          prod.scores.efficiency * (dimSums.efficiency / 100) +
+          prod.scores.aesthetic * (dimSums.aesthetic / 100) +
+          prod.scores.occasion * (dimSums.occasion / 100) +
+          prod.scores.quality * (dimSums.quality / 100) +
+          prod.scores.novelty * (dimSums.novelty / 100) +
+          cartBonus;
+        return { id: prod.id, score: score };
+      }).sort(function(a, b) { return b.score - a.score; });
+
+      appState.topProductIds = rankedProducts.slice(0, 3).map(function(x) { return x.id; });
+      persistState();
+      updateHeaderGamification();
+    }
+
+    /* ==================== 7. RESULT RENDERING & CANVAS PNG ==================== */
+    function buildTotemSvg(persona) {
+      const shapes = {
+        cp_calculator: `<polygon points="50,12 88,35 88,75 50,98 12,75 12,35" fill="none" stroke="${persona.color}" stroke-width="3"/><text x="50" y="58" text-anchor="middle" fill="${persona.color}" font-size="22" font-weight="bold">%</text>`,
+        quality_connoisseur: `<circle cx="50" cy="50" r="36" fill="none" stroke="${persona.color}" stroke-width="3"/><path d="M50 22 C65 38 65 62 50 78 C35 62 35 38 50 22 Z" fill="none" stroke="#22D3EE" stroke-width="2.5"/>`,
+        trend_explorer: `<polygon points="50,10 61,38 92,38 67,56 76,86 50,68 24,86 33,56 8,38 39,38" fill="none" stroke="${persona.color}" stroke-width="3"/>`,
+        efficiency_pragmatist: `<rect x="18" y="18" width="64" height="64" rx="12" fill="none" stroke="${persona.color}" stroke-width="3"/><polyline points="42,30 34,52 52,52 46,72 68,46 50,46" fill="none" stroke="#A3E635" stroke-width="3" stroke-linejoin="round"/>`,
+        classic_guardian: `<path d="M22 44 H78 C78 68 65 82 50 82 C35 82 22 68 22 44 Z" fill="none" stroke="${persona.color}" stroke-width="3"/><path d="M35 30 Q50 20 65 30" fill="none" stroke="#22D3EE" stroke-width="2.5"/>`,
+        creative_adventurer: `<circle cx="50" cy="50" r="36" fill="none" stroke="${persona.color}" stroke-width="2.5" stroke-dasharray="6 4"/><polygon points="50,18 68,50 50,82 32,50" fill="none" stroke="#A3E635" stroke-width="2.5"/>`
+      };
+      return `<svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true">${shapes[persona.id] || shapes.quality_connoisseur}</svg>`;
+    }
+
+    function renderRadarSvg(scores, accentColor) {
+      const labels = [`價格敏銳`, `機能效率`, `視覺風格`, `情境彈性`, `原料品質`, `嘗新意願`];
+      const cx = 160;
+      const cy = 150;
+      const maxR = 102;
+      const rings = [0.33, 0.66, 1.0];
+
+      function pointAt(idx, ratio) {
+        const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / 6;
+        return [cx + Math.cos(angle) * maxR * ratio, cy + Math.sin(angle) * maxR * ratio];
+      }
+
+      let gridSvg = ``;
+      rings.forEach(function(r) {
+        const pts = [];
+        for (let i = 0; i < 6; i++) {
+          const p = pointAt(i, r);
+          pts.push(`${p[0].toFixed(1)},${p[1].toFixed(1)}`);
+        }
+        gridSvg += `<polygon points="${pts.join(` `)}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>`;
+      });
+
+      let axesSvg = ``;
+      let labelSvg = ``;
+      const dataPts = [];
+      for (let i = 0; i < 6; i++) {
+        const outer = pointAt(i, 1);
+        axesSvg += `<line x1="${cx}" y1="${cy}" x2="${outer[0].toFixed(1)}" y2="${outer[1].toFixed(1)}" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>`;
+        const valRatio = Math.max(0.2, Math.min(1, (scores[i] || 65) / 100));
+        const dp = pointAt(i, valRatio);
+        dataPts.push(`${dp[0].toFixed(1)},${dp[1].toFixed(1)}`);
+
+        const lp = pointAt(i, 1.22);
+        labelSvg += `<text x="${lp[0].toFixed(1)}" y="${lp[1].toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#cbd5e1" font-size="11" font-family="Noto Sans TC, sans-serif">${labels[i]} (${Math.round(valRatio * 100)})</text>`;
+      }
+
+      const dotsSvg = dataPts.map(function(pt) {
+        const parts = pt.split(`,`);
+        return `<circle cx="${parts[0]}" cy="${parts[1]}" r="4" fill="#22D3EE" stroke="#0f172a" stroke-width="1.5"/>`;
+      }).join(``);
+
+      return `
+        <svg class="radar-svg" viewBox="0 0 320 300" role="img" aria-label="消費偏好六維度雷達圖">
+          ${gridSvg}
+          ${axesSvg}
+          <polygon points="${dataPts.join(` `)}" fill="rgba(244,114,182,0.24)" stroke="${accentColor || `#F472B6`}" stroke-width="2.5"/>
+          ${dotsSvg}
+          ${labelSvg}
+        </svg>
+      `;
+    }
+
+    function previewPersonaById(pid) {
+      const p = PERSONAS.find(function(x) { return x.id === pid; });
+      if (!p) return;
+      appState.personaId = p.id;
+      appState.radarScores = p.radar.slice();
+      // Rank products using persona radar
+      const ranked = PRODUCTS.map(function(prod) {
+        const sc =
+          prod.scores.price * (p.radar[0] / 100) +
+          prod.scores.efficiency * (p.radar[1] / 100) +
+          prod.scores.aesthetic * (p.radar[2] / 100) +
+          prod.scores.occasion * (p.radar[3] / 100) +
+          prod.scores.quality * (p.radar[4] / 100) +
+          prod.scores.novelty * (p.radar[5] / 100);
+        return { id: prod.id, score: sc };
+      }).sort(function(a, b) { return b.score - a.score; });
+      appState.topProductIds = ranked.slice(0, 3).map(function(x) { return x.id; });
+      persistState();
+      renderResultView();
+    }
+
+    function renderResultView() {
+      const emptyEl = document.getElementById(`result-empty-notice`);
+      const popEl = document.getElementById(`result-populated-panel`);
+      if (!appState.personaId) {
+        if (emptyEl) emptyEl.classList.remove(`hidden`);
+        if (popEl) popEl.classList.add(`hidden`);
+        return;
+      }
+      if (emptyEl) emptyEl.classList.add(`hidden`);
+      if (popEl) popEl.classList.remove(`hidden`);
+
+      const persona = PERSONAS.find(function(p) { return p.id === appState.personaId; }) || PERSONAS[0];
+      const scores = appState.radarScores && appState.radarScores.length === 6 ? appState.radarScores : persona.radar;
+
+      const totemBox = document.getElementById(`result-totem-box`);
+      const nameEl = document.getElementById(`result-persona-name`);
+      const enEl = document.getElementById(`result-persona-en`);
+      const tagsEl = document.getElementById(`result-trait-tags`);
+      const descEl = document.getElementById(`result-persona-desc`);
+      const quoteEl = document.getElementById(`result-persona-quote`);
+      const adviceEl = document.getElementById(`result-advice-text`);
+      const radarMount = document.getElementById(`result-radar-mount`);
+      const linkageEl = document.getElementById(`result-linkage-rationale`);
+
+      if (totemBox) {
+        totemBox.innerHTML = buildTotemSvg(persona);
+        totemBox.style.borderColor = persona.color;
+      }
+      if (nameEl) {
+        nameEl.textContent = persona.name;
+        nameEl.style.color = persona.color;
+      }
+      if (enEl) enEl.textContent = persona.en;
+      if (tagsEl) {
+        tagsEl.innerHTML = persona.traits.map(function(t) { return `<span class="trait-tag"># ${t}</span>`; }).join(``);
+      }
+      if (descEl) descEl.textContent = persona.desc;
+      if (quoteEl) quoteEl.textContent = persona.quote;
+      if (adviceEl) adviceEl.textContent = persona.advice;
+      if (radarMount) radarMount.innerHTML = renderRadarSvg(scores, persona.color);
+
+      if (linkageEl) {
+        const brandLabel = persona.preferredBrand === `both` ? `雙品牌交叉推薦（黑丸＋滿上）` : persona.preferredBrand;
+        linkageEl.textContent = `依來源區位資料與你的「${persona.name}」特質，優先推薦品牌：${brandLabel}｜適配型態：${persona.preferredTypes.join(`、`) }。`;
+      }
+
+      // Render Top 3 Products
+      const topIds = appState.topProductIds && appState.topProductIds.length === 3
+        ? appState.topProductIds
+        : PRODUCTS.slice(0, 3).map(function(x) { return x.id; });
+      const topMount = document.getElementById(`result-top3-products`);
+      if (topMount) {
+        topMount.innerHTML = topIds.map(function(pid, idx) {
+          const prod = PRODUCTS.find(function(x) { return x.id === pid; }) || PRODUCTS[idx];
+          const isFav = appState.favoriteProducts.includes(prod.id);
+          return `
+            <article class="glass-card product-card">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: var(--space-sm);">
+                  <span class="rank-pill">TOP ${idx + 1} 推薦</span>
+                  <span class="mini-tag ${prod.brand === `黑丸嫩仙草` ? `is-blackball` : `is-fullup`}">${prod.brand}</span>
+                </div>
+                <h4 style="margin: 0 0 6px; font-size: 1.1rem; font-weight: 800;">${prod.name}</h4>
+                <div class="price-tag">${prod.priceText}</div>
+                <p style="margin: 8px 0; font-size: 0.9rem; color: var(--on-surface-variant);">${prod.desc}</p>
+                <div class="demo-disclosure">
+                  ${prod.isDemoPrice ? `⚠️ 未列售價示範標記：` : `✓ 來源實載：`} ${prod.sourceNote}
+                </div>
+              </div>
+              <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                <button type="button" class="btn ${isFav ? `btn-pink` : `btn-ghost`} btn-sm" onclick="toggleFavoriteProduct('${prod.id}')">
+                  ${isFav ? `★ 已收藏商品` : `☆ 收藏此商品`}
+                </button>
+                <button type="button" class="btn btn-cyan btn-sm" onclick="filterUniverseByBrand('${prod.brand}')">查看品牌據點 →</button>
+              </div>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      // Render Product Comparison Table
+      const favChip = document.getElementById(`fav-product-count-chip`);
+      if (favChip) favChip.textContent = `已收藏 ${appState.favoriteProducts.length} 項商品`;
+
+      const compMount = document.getElementById(`product-compare-mount`);
+      if (compMount) {
+        compMount.innerHTML = `
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>品牌 / 商品</th>
+                <th>分類</th>
+                <th>來源價格資訊</th>
+                <th>來源依據</th>
+                <th>收藏</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${PRODUCTS.map(function(prod) {
+                const isFav = appState.favoriteProducts.includes(prod.id);
+                return `
+                  <tr>
+                    <td><strong>${prod.brand}</strong>・${prod.name}</td>
+                    <td>${prod.category}</td>
+                    <td style="font-family: var(--font-label); color: ${prod.isDemoPrice ? `var(--warning)` : `var(--lime)`};">${prod.priceText}</td>
+                    <td style="font-size: 0.8rem; color: var(--on-surface-variant);">${prod.sourceNote}</td>
+                    <td>
+                      <button type="button" class="btn ${isFav ? `btn-pink` : `btn-ghost`} btn-sm" onclick="toggleFavoriteProduct('${prod.id}')">
+                        ${isFav ? `★ 已收藏` : `☆ 收藏`}
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              }).join(``)}
+            </tbody>
+          </table>
+        `;
+      }
+
+      // Render All 6 Personas Grid
+      const atlasMount = document.getElementById(`all-personas-grid`);
+      if (atlasMount) {
+        atlasMount.innerHTML = PERSONAS.map(function(p) {
+          const isCur = p.id === persona.id;
+          return `
+            <button type="button" class="persona-mini-btn ${isCur ? `is-current` : ``}" onclick="previewPersonaById('${p.id}')">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="color: ${p.color}; font-size: 1rem;">${p.name}</strong>
+                <span style="font-family: var(--font-label); font-size: 0.72rem; color: var(--on-surface-muted);">${isCur ? `目前查看` : `點擊切換`}</span>
+              </div>
+              <p style="margin: 6px 0 0; font-size: 0.82rem; color: var(--on-surface-variant);">${p.traits.join(` · `)}</p>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      updateHeaderGamification();
+    }
+
+    function toggleFavoriteProduct(prodId) {
+      if (appState.favoriteProducts.includes(prodId)) {
+        appState.favoriteProducts = appState.favoriteProducts.filter(function(id) { return id !== prodId; });
+      } else {
+        appState.favoriteProducts.push(prodId);
+      }
+      persistState();
+      renderResultView();
+      renderHomeWidgets();
+    }
+
+    function retakeQuiz() {
+      appState.quizStep = 0;
+      persistState();
+      switchMode(`quiz`);
+    }
+
+    function shareResultSummary() {
+      const persona = PERSONAS.find(function(p) { return p.id === appState.personaId; }) || PERSONAS[0];
+      const topIds = appState.topProductIds || [];
+      const topNames = topIds.map(function(id) {
+        const prod = PRODUCTS.find(function(x) { return x.id === id; });
+        return prod ? `${prod.brand}《${prod.name}》` : ``;
+      }).filter(Boolean).join(`、`);
+      const text = `【我的仙草消費人格：${persona.name}】\n特質：${persona.traits.join(` / `)}\n金句：${persona.quote}\n推薦前三項：${topNames}\n資料來源：黑丸嫩仙草 & 滿上仙草商業區位探索宇宙`;
+
+      const msgEl = document.getElementById(`result-action-msg`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (msgEl) {
+            msgEl.textContent = `✓ 已複製消費人格結果摘要到剪貼簿，可直接貼上分享！`;
+            msgEl.classList.remove(`hidden`);
+          }
+        }).catch(function() {
+          if (msgEl) {
+            msgEl.textContent = text;
+            msgEl.classList.remove(`hidden`);
+          }
+        });
+      } else if (msgEl) {
+        msgEl.textContent = text;
+        msgEl.classList.remove(`hidden`);
+      }
+    }
+
+    function downloadPersonaCardPng() {
+      const persona = PERSONAS.find(function(p) { return p.id === appState.personaId; }) || PERSONAS[0];
+      const canvas = document.createElement(`canvas`);
+      canvas.width = 960;
+      canvas.height = 560;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      // Cyber Pop Card Background
+      const grad = ctx.createLinearGradient(0, 0, 960, 560);
+      grad.addColorStop(0, `#0f172a`);
+      grad.addColorStop(0.55, `#1e1b4b`);
+      grad.addColorStop(1, `#090e1c`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 960, 560);
+
+      // Neon Frame
+      ctx.strokeStyle = `#22D3EE`;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, 912, 512);
+
+      ctx.fillStyle = `#22D3EE`;
+      ctx.font = `bold 18px monospace`;
+      ctx.fillText(`GRASS JELLY UNIVERSE // 專屬消費人格卡`, 54, 72);
+
+      ctx.fillStyle = persona.color;
+      ctx.font = `bold 52px sans-serif`;
+      ctx.fillText(persona.name, 54, 146);
+
+      ctx.fillStyle = `#a8b3cf`;
+      ctx.font = `bold 20px monospace`;
+      ctx.fillText(persona.en + `  |  ` + persona.traits.join(` · `), 54, 186);
+
+      ctx.fillStyle = `#A3E635`;
+      ctx.font = `22px sans-serif`;
+      ctx.fillText(persona.quote.slice(0, 38), 54, 244);
+      if (persona.quote.length > 38) {
+        ctx.fillText(persona.quote.slice(38), 54, 276);
+      }
+
+      ctx.fillStyle = `#f1f5f9`;
+      ctx.font = `bold 20px sans-serif`;
+      ctx.fillText(`個人化推薦前三項：`, 54, 336);
+
+      const topIds = appState.topProductIds || [];
+      topIds.forEach(function(id, idx) {
+        const prod = PRODUCTS.find(function(x) { return x.id === id; });
+        if (!prod) return;
+        ctx.fillStyle = `#cbd5e1`;
+        ctx.font = `18px sans-serif`;
+        ctx.fillText(`${idx + 1}. [${prod.brand}] ${prod.name} — ${prod.priceText}`, 54, 374 + idx * 34);
+      });
+
+      ctx.fillStyle = `#7c8aa6`;
+      ctx.font = `15px sans-serif`;
+      ctx.fillText(`※ 多維度加權規則運算結果，僅供探索娛樂，無心理診斷效力｜資料基準日 2026-12-01`, 54, 504);
+
+      let dataUrl = ``;
+      try {
+        dataUrl = canvas.toDataURL(`image/png`) || ``;
+      } catch (err) {
+        dataUrl = ``;
+      }
+      const base64 = (typeof dataUrl === `string` && dataUrl.indexOf(`,`) !== -1) ? dataUrl.split(`,`)[1] : ``;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        if (base64) {
+          window.notebookAppApi.triggerFileDownload({
+            content: base64,
+            contentType: `image/png`,
+            encoding: `base64`,
+            filename: `grass-jelly-${persona.id}.png`
+          });
+        } else {
+          const svgFallback = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560"><rect width="960" height="560" fill="#0f172a"/><rect x="24" y="24" width="912" height="512" fill="none" stroke="#22D3EE" stroke-width="4"/><text x="54" y="72" fill="#22D3EE" font-size="18" font-family="monospace">GRASS JELLY UNIVERSE // 專屬消費人格卡</text><text x="54" y="146" fill="#F472B6" font-size="48" font-family="sans-serif">${persona.name}</text><text x="54" y="196" fill="#A3E635" font-size="20" font-family="sans-serif">${persona.quote}</text></svg>`;
+          window.notebookAppApi.triggerFileDownload({
+            content: svgFallback,
+            contentType: `image/svg+xml`,
+            encoding: `utf-8`,
+            filename: `grass-jelly-${persona.id}.svg`
+          });
+        }
+      }
+
+      const msgEl = document.getElementById(`result-action-msg`);
+      if (msgEl) {
+        msgEl.textContent = `✓ 已觸發專屬消費人格卡圖片下載（grass-jelly-${persona.id}.png）！`;
+        msgEl.classList.remove(`hidden`);
+      }
+    }
+
+    /* ==================== 8. RESULT -> MAP LINKAGE ==================== */
+    function linkToDestinyStores() {
+      const persona = PERSONAS.find(function(p) { return p.id === appState.personaId; }) || PERSONAS[0];
+      const brandSel = document.getElementById(`filter-brand`);
+      const typeSel = document.getElementById(`filter-type`);
+      if (brandSel) brandSel.value = persona.preferredBrand === `both` ? `all` : persona.preferredBrand;
+      if (typeSel) typeSel.value = persona.preferredTypes.length === 1 ? persona.preferredTypes[0] : `all`;
+      switchMode(`universe`);
+    }
+
+    function linkToBrandStores() {
+      const persona = PERSONAS.find(function(p) { return p.id === appState.personaId; }) || PERSONAS[0];
+      const brandSel = document.getElementById(`filter-brand`);
+      if (brandSel) brandSel.value = persona.preferredBrand === `both` ? `滿上仙草` : persona.preferredBrand;
+      switchMode(`universe`);
+    }
+
+    function filterUniverseByBrand(brandName) {
+      const brandSel = document.getElementById(`filter-brand`);
+      if (brandSel) brandSel.value = brandName;
+      switchMode(`universe`);
+    }
+
+    function linkToNearbySearch() {
+      switchMode(`universe`);
+      const box = document.getElementById(`geo-status-box`);
+      if (box) {
+        box.textContent = `👇 點擊上方「授權定位計算最近滿上門市」，系統將對具真實座標的 9 家滿上門市計算直線距離（黑丸無來源座標不捏造距離）。`;
+        box.classList.remove(`hidden`);
+      }
+    }
+
+    function linkToGoogleMapsGuide() {
+      switchMode(`universe`);
+      const notice = document.getElementById(`map-copy-notice`);
+      if (notice) {
+        notice.textContent = `🧭 在右側 Google 我的地圖可直接縮放、展開左側圖層點選任何門市導航；或於左側門市卡片點擊「複製地址 / 導航搜尋碼」。`;
+        notice.classList.remove(`hidden`);
+      }
+    }
+
+    function toggleBrandComparison() {
+      const drawer = document.getElementById(`result-brand-compare-drawer`);
+      if (!drawer) return;
+      appState.comparedOpened = true;
+      persistState();
+      updateHeaderGamification();
+
+      if (!drawer.classList.contains(`hidden`)) {
+        drawer.classList.add(`hidden`);
+        return;
+      }
+
+      drawer.innerHTML = `
+        <div class="data-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>比較面向</th>
+                <th>黑丸嫩仙草</th>
+                <th>滿上仙草</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>據點總數（2026-12-01）</td>
+                <td>35 筆（北 21 / 中 8 / 南 3 / 東 1 / 離島 2）</td>
+                <td>9 筆（100% 集中北部：桃 3 / 宜 2 / 北 2 / 新北 2）</td>
+              </tr>
+              <tr>
+                <td>經營型態組成</td>
+                <td>門市 34.29%・攤車 54.29%・攤點 11.43%</td>
+                <td>門市 100%</td>
+              </tr>
+              <tr>
+                <td>產品定位與原料</td>
+                <td>碗裝嫩仙草甜品＋電商黑糖磚；源自新竹關西故事</td>
+                <td>杯裝仙草愛玉茶飲；苗栗銅鑼有機仙草＋手洗愛玉</td>
+              </tr>
+              <tr>
+                <td>共同行政區（4 區）</td>
+                <td colspan="2">中山區、三重區、林口區、中壢區（共 5 組跨品牌配對）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      drawer.classList.remove(`hidden`);
+    }
+
+    /* ==================== 9. UNIVERSE (MAP + STORES + GEO) ==================== */
+    function initCitySelectOptions() {
+      const citySel = document.getElementById(`filter-city`);
+      if (!citySel) return;
+      const cities = [];
+      STORES.forEach(function(s) {
+        if (!cities.includes(s.city)) cities.push(s.city);
+      });
+      citySel.innerHTML = `<option value="all">全臺縣市（${cities.length} 縣市）</option>` +
+        cities.map(function(c) { return `<option value="${c}">${c}</option>`; }).join(``);
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLng = ((lng2 - lng1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function requestUserGeolocation() {
+      const box = document.getElementById(`geo-status-box`);
+      if (!navigator.geolocation) {
+        if (box) {
+          box.textContent = `⚠️ 瀏覽器不支援 Geolocation API，仍可正常使用所有篩選、收藏與地址查詢功能。`;
+          box.classList.remove(`hidden`);
+        }
+        return;
+      }
+      if (box) {
+        box.textContent = `📡 正在等待位置授權…（僅於本機瀏覽器端計算距離，不回傳任何資料）`;
+        box.classList.remove(`hidden`);
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function(pos) {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          if (box) {
+            box.textContent = `✓ 已取得位置！以下僅對具備來源真實座標的 9 家滿上門市計算直線距離並由近到遠排序（黑丸無來源座標不計算）。`;
+            box.classList.remove(`hidden`);
+          }
+          applyStoreFilters();
+        },
+        function() {
+          if (box) {
+            box.textContent = `ℹ️ 未取得定位授權（或已拒絕），不影響任何篩選、收藏、打卡與地圖瀏覽功能。`;
+            box.classList.remove(`hidden`);
+          }
+        },
+        { timeout: 8000 }
+      );
+    }
+
+    function clearStoreFilters() {
+      const b = document.getElementById(`filter-brand`);
+      const t = document.getElementById(`filter-type`);
+      const c = document.getElementById(`filter-city`);
+      const m = document.getElementById(`filter-mode`);
+      const q = document.getElementById(`filter-search`);
+      if (b) b.value = `all`;
+      if (t) t.value = `all`;
+      if (c) c.value = `all`;
+      if (m) m.value = `all`;
+      if (q) q.value = ``;
+      applyStoreFilters();
+    }
+
+    function applyStoreFilters() {
+      const brand = (document.getElementById(`filter-brand`) || {}).value || `all`;
+      const type = (document.getElementById(`filter-type`) || {}).value || `all`;
+      const city = (document.getElementById(`filter-city`) || {}).value || `all`;
+      const mode = (document.getElementById(`filter-mode`) || {}).value || `all`;
+      const query = ((document.getElementById(`filter-search`) || {}).value || ``).trim().toLowerCase();
+
+      let list = STORES.filter(function(s) {
+        if (brand !== `all` && s.brand !== brand) return false;
+        if (type !== `all` && s.type !== type) return false;
+        if (city !== `all` && s.city !== city) return false;
+        if (mode === `shared` && !s.shared) return false;
+        if (mode === `favorites` && !appState.favoriteStores.includes(s.id)) return false;
+        if (mode === `visited` && !appState.visitedStores.includes(s.id)) return false;
+        if (query) {
+          const hay = `${s.brand} ${s.name} ${s.city} ${s.district} ${s.addr} ${s.type}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      // Compute real distance ONLY for stores with verified coordinates
+      list = list.map(function(s) {
+        let distKm = null;
+        if (userCoords && typeof s.lat === `number` && typeof s.lng === `number`) {
+          distKm = haversineKm(userCoords.lat, userCoords.lng, s.lat, s.lng);
+        }
+        return Object.assign({}, s, { distKm: distKm });
+      });
+
+      if (userCoords) {
+        list.sort(function(a, b) {
+          if (a.distKm !== null && b.distKm !== null) return a.distKm - b.distKm;
+          if (a.distKm !== null) return -1;
+          if (b.distKm !== null) return 1;
+          return 0;
+        });
+      }
+
+      const countEl = document.getElementById(`store-result-count`);
+      if (countEl) countEl.textContent = `顯示 ${list.length} 筆`;
+
+      const persona = PERSONAS.find(function(p) { return p.id === appState.personaId; });
+      const container = document.getElementById(`store-cards-container`);
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div style="padding: var(--space-md); color: var(--on-surface-variant);">找不到符合目前篩選條件的據點，請嘗試放寬條件或點選「重設條件」。</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(function(s) {
+        const isFav = appState.favoriteStores.includes(s.id);
+        const isVis = appState.visitedStores.includes(s.id);
+        const isMatch = persona && (persona.preferredBrand === `both` || persona.preferredBrand === s.brand) && persona.preferredTypes.includes(s.type);
+
+        const distTag = s.distKm !== null
+          ? `<span class="mini-tag is-coord">📏 直線約 ${s.distKm.toFixed(2)} km</span>`
+          : (s.lat !== null
+              ? `<span class="mini-tag is-coord">📍 具來源真實座標</span>`
+              : `<span class="mini-tag">無來源座標（不試算距離）</span>`);
+
+        return `
+          <article class="store-card ${isMatch ? `is-match` : ``} ${isVis ? `is-visited` : ``}">
+            <div class="store-tags-row">
+              <span class="mini-tag ${s.brand === `黑丸嫩仙草` ? `is-blackball` : `is-fullup`}">${s.brand}</span>
+              <span class="mini-tag">${s.type}</span>
+              ${isMatch ? `<span class="mini-tag is-fullup">✨ 人格契合</span>` : ``}
+              ${distTag}
+            </div>
+            <div>
+              <strong style="font-size: 1rem;">${s.name}</strong>
+              <span style="color: var(--on-surface-variant); font-size: 0.84rem;">（${s.city} ${s.district}）</span>
+              <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--on-surface-variant);">${s.addr}</p>
+              ${s.hours ? `<p style="margin: 2px 0 0; font-size: 0.8rem; color: var(--cyan);">🕒 來源營業：${s.hours}｜📞 ${s.phone}</p>` : `<p style="margin: 2px 0 0; font-size: 0.78rem; color: var(--on-surface-muted);">營業資訊：來源未載明</p>`}
+              ${s.note ? `<p style="margin: 4px 0 0; font-size: 0.78rem; color: var(--lime);">💡 ${s.note}</p>` : ``}
+            </div>
+            <div class="store-card-actions">
+              <button type="button" class="btn ${isFav ? `btn-pink` : `btn-ghost`} btn-sm" onclick="toggleFavoriteStore('${s.id}')">${isFav ? `★ 已收藏` : `☆ 收藏`}</button>
+              <button type="button" class="btn ${isVis ? `btn-lime` : `btn-ghost`} btn-sm" onclick="toggleVisitedStore('${s.id}')">${isVis ? `✓ 已造訪打卡` : `📌 我已造訪打卡`}</button>
+              <button type="button" class="btn btn-cyan btn-sm" onclick="copyStoreNavQuery('${s.id}')">🧭 複製導航地址</button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleFavoriteStore(storeId) {
+      if (appState.favoriteStores.includes(storeId)) {
+        appState.favoriteStores = appState.favoriteStores.filter(function(id) { return id !== storeId; });
+      } else {
+        appState.favoriteStores.push(storeId);
+      }
+      persistState();
+      applyStoreFilters();
+      renderUniverseMissions();
+      updateHeaderGamification();
+    }
+
+    function toggleVisitedStore(storeId) {
+      if (appState.visitedStores.includes(storeId)) {
+        appState.visitedStores = appState.visitedStores.filter(function(id) { return id !== storeId; });
+      } else {
+        appState.visitedStores.push(storeId);
+      }
+      persistState();
+      applyStoreFilters();
+      renderUniverseMissions();
+      updateHeaderGamification();
+    }
+
+    function copyStoreNavQuery(storeId) {
+      const store = STORES.find(function(s) { return s.id === storeId; });
+      if (!store) return;
+      const mapsSearchUrl = `google.com/maps/search/?api=1&query=${encodeURIComponent(store.brand + ` ` + store.addr)}`;
+      const msg = `已複製「${store.brand} ${store.name}」地址與導航查詢路徑：${store.addr}（Google Maps 搜尋：${mapsSearchUrl}）`;
+      const notice = document.getElementById(`map-copy-notice`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(store.addr).then(function() {
+          if (notice) {
+            notice.textContent = `✓ ` + msg;
+            notice.classList.remove(`hidden`);
+          }
+        }).catch(function() {
+          if (notice) {
+            notice.textContent = msg;
+            notice.classList.remove(`hidden`);
+          }
+        });
+      } else if (notice) {
+        notice.textContent = msg;
+        notice.classList.remove(`hidden`);
+      }
+    }
+
+    function pickRandomStore() {
+      const idx = Math.floor(Math.random() * STORES.length);
+      const s = STORES[idx];
+      currentRandomStoreId = s.id;
+      const card = document.getElementById(`daily-inspiration-text`);
+      if (card) {
+        card.innerHTML = `
+          <strong style="color: var(--pink);">🎲 隨機探索抽卡：${s.brand} ${s.name}</strong><br>
+          區域：${s.city} ${s.district}（${s.type}）<br>
+          地址：${s.addr}<br>
+          ${s.note ? `<span style="color: var(--lime);">亮點：${s.note}</span>` : `建議：可與同縣市另一品牌據點比較交通與型態配置。`}
+        `;
+      }
+    }
+
+    function renderUniverseMissions() {
+      const stats = computeGamificationStats();
+      const mount = document.getElementById(`missions-list-mount`);
+      if (mount) {
+        mount.innerHTML = MISSIONS.map(function(m) {
+          const ok = stats.done[m.id];
+          return `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: var(--rounded); background: var(--surface-container-low); border: 1px solid ${ok ? `rgba(163,230,53,0.45)` : `var(--outline-variant)`};">
+              <span style="font-size: 0.86rem; color: ${ok ? `var(--lime)` : `var(--on-surface)`};">${ok ? `✓` : `○`} ${m.title}</span>
+              <span style="font-family: var(--font-label); font-size: 0.76rem; color: var(--cyan);">+${m.xp} XP</span>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    function renderUniverseKnowledge() {
+      const mount = document.getElementById(`knowledge-cards-mount`);
+      if (mount) {
+        mount.innerHTML = KNOWLEDGE_CARDS.map(function(k) {
+          return `
+            <div style="padding: 10px 12px; border-radius: var(--rounded); background: var(--surface-container-low); border-left: 3px solid var(--purple);">
+              <strong style="font-size: 0.9rem; color: var(--cyan);">${k.title}</strong>
+              <p style="margin: 4px 0 0; font-size: 0.83rem; color: var(--on-surface-variant);">${k.body}</p>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    function renderUniverseView() {
+      const banner = document.getElementById(`universe-persona-banner`);
+      if (banner) {
+        const persona = PERSONAS.find(function(p) { return p.id === appState.personaId; });
+        if (persona) {
+          banner.innerHTML = `目前配對人格：<strong style="color: ${persona.color};">${persona.name}</strong>（已自動高亮符合「${persona.preferredTypes.join(`/`)}」的據點）。`;
+        }
+      }
+
+      if (!currentRandomStoreId) {
+        const insp = document.getElementById(`daily-inspiration-text`);
+        if (insp) {
+          insp.innerHTML = `今日靈感：試著篩選「共同行政區配對」，對照 <strong>中山區（黑丸中山榮星巷弄店 vs 滿上松江路幹道店）</strong> 與 <strong>中壢區（黑丸雙攤車 vs 滿上內壢門市）</strong> 的商業選址差異！`;
+        }
+      }
+
+      applyStoreFilters();
+      renderUniverseMissions();
+      renderUniverseKnowledge();
+      updateHeaderGamification();
+    }
+
+    function handleMapIframeLoaded() {
+      const ind = document.getElementById(`map-load-indicator`);
+      if (ind) ind.textContent = `✓ Google 我的地圖已就緒（含完整圖層與雙品牌地標，可直接拖曳縮放）`;
+    }
+
+    function toggleMapFullscreen() {
+      const card = document.getElementById(`map-frame-card`);
+      const btn = document.getElementById(`fullscreen-toggle-btn`);
+      if (!card || !btn) return;
+      const expanded = card.classList.toggle(`is-expanded`);
+      btn.textContent = expanded ? `✕ 退出全螢幕預覽` : `⛶ 放大全螢幕瀏覽`;
+    }
+
+    function copyMyMapsUrl() {
+      const viewerUrl = `https://www.google.com/maps/d/viewer?mid=1t5it-OCwyYsKoYM3Xxjsmc_DQwAYso4`;
+      const notice = document.getElementById(`map-copy-notice`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(viewerUrl).then(function() {
+          if (notice) {
+            notice.textContent = `✓ 已複製 Google 我的地圖完整檢視連結到剪貼簿！`;
+            notice.classList.remove(`hidden`);
+          }
+        }).catch(function() {
+          if (notice) {
+            notice.textContent = `地圖連結：${viewerUrl}`;
+            notice.classList.remove(`hidden`);
+          }
+        });
+      } else if (notice) {
+        notice.textContent = `地圖連結：${viewerUrl}`;
+        notice.classList.remove(`hidden`);
+      }
+    }
+
+    /* ==================== 10. BOOTSTRAP ==================== */
+    document.addEventListener(`DOMContentLoaded`, async function() {
+      await loadInitialState();
+      initCitySelectOptions();
+      initParallax();
+      renderHomeWidgets();
+
+      const savedMode = appState.activeMode || `home`;
+      switchMode(savedMode);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
